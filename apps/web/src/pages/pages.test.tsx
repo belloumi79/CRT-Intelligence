@@ -40,9 +40,13 @@ describe('portail public', () => {
     renderAt('/admin')
     expect(await screen.findByRole('heading', { name: 'Se connecter' })).toBeInTheDocument()
   })
-  it("le catalogue n'invente aucune prestation", () => {
+  it("le catalogue n'invente aucune prestation", async () => {
     renderAt('/prestations')
-    expect(screen.getByText(/en cours d'inventaire/)).toBeInTheDocument()
+    expect(await screen.findByText(/en cours d'inventaire/)).toBeInTheDocument()
+  })
+  it('la veille affiche un état vide honnête sans document publié', async () => {
+    renderAt('/veille')
+    expect(await screen.findByText('Aucun contenu publié pour le moment.')).toBeInTheDocument()
   })
 })
 

@@ -101,7 +101,10 @@
       "categories": "Domaines actifs",
       "proposed": "Domaines proposés",
       "users": "Utilisateurs",
-      "staff": "Équipe CRT"
+      "staff": "Équipe CRT",
+      "toReview": "Documents à relire",
+      "published": "Documents publiés",
+      "sources": "Sources actives"
     },
     "cat": {
       "add": "Ajouter un domaine",
@@ -134,5 +137,55 @@
   "footer": {
     "rights": "CRT-CETTEX — Centre Technique du Textile, Tunisie",
     "free": "Plateforme construite sur des outils libres et gratuits."
+  },
+  "watch": {
+    "search": "Rechercher (ex. recyclage polyester, teinture sans eau)",
+    "allDomains": "Tous les domaines",
+    "results": "résultat(s)",
+    "open": "Consulter la source",
+    "paywalled": "Accès payant",
+    "openAccess": "Accès libre",
+    "noResult": "Aucun document publié ne correspond à cette recherche."
+  },
+  "adminx": {
+    "sources": "Sources de veille",
+    "documents": "Validation des documents",
+    "companies": "Entreprises",
+    "name": "Nom",
+    "kind": "Type",
+    "api": "API",
+    "url": "Adresse",
+    "query": "Requête",
+    "reliability": "Fiabilité (1-5)",
+    "interval": "Fréquence (min)",
+    "terms": "Conditions d'utilisation",
+    "active": "Active",
+    "add": "Ajouter",
+    "collect": "Lancer une collecte",
+    "collectQueued": "Collecte demandée : elle sera traitée au prochain passage du moteur de veille.",
+    "lastCheck": "Dernière vérification",
+    "never": "Jamais",
+    "status": "Statut",
+    "filter": "Filtrer",
+    "validate": "Valider",
+    "publish": "Publier",
+    "reject": "Rejeter",
+    "archive": "Archiver",
+    "toReview": "À relire",
+    "emptyDocs": "Aucun document dans cette file.",
+    "city": "Ville",
+    "governorate": "Gouvernorat",
+    "website": "Site web",
+    "size": "Effectif",
+    "demo": "Démonstration",
+    "st": {
+      "collected": "Collecté",
+      "analyzing": "En analyse",
+      "to_review": "À relire",
+      "validated": "Validé",
+      "published": "Publié",
+      "rejected": "Rejeté",
+      "archived": "Archivé"
+    }
   }
 }
