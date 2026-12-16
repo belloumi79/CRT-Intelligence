@@ -1,0 +1,24 @@
+import { NavLink, Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useAuth } from '../../auth/AuthProvider'
+import { can } from '../../lib/roles'
+
+export default function AdminLayout() {
+  const { t } = useTranslation()
+  const { roles } = useAuth()
+  const cls = ({ isActive }: { isActive: boolean }) =>
+    `block rounded px-3 py-2 text-sm ${isActive ? 'bg-ink text-white' : 'text-ink hover:bg-warp/50'}`
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 md:grid-cols-[220px_1fr]">
+      <aside>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink-soft">{t('admin.title')}</p>
+        <nav className="space-y-1">
+          <NavLink to="/admin" end className={cls}>{t('admin.dashboard')}</NavLink>
+          {can(roles, 'categories.manage') && <NavLink to="/admin/taxonomie" className={cls}>{t('admin.categories')}</NavLink>}
+          {can(roles, 'users.manage') && <NavLink to="/admin/utilisateurs" className={cls}>{t('admin.users')}</NavLink>}
+        </nav>
+      </aside>
+      <section><Outlet /></section>
+    </div>
+  )
+}

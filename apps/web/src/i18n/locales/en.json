@@ -1,0 +1,138 @@
+{
+  "brand": {
+    "name": "CRT Intelligence",
+    "org": "CRT-CETTEX · Tunisia",
+    "tagline": "Anticipate. Analyse. Innovate. Connect."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About CRT",
+    "news": "News",
+    "watch": "Tech watch",
+    "innovations": "Innovations",
+    "regulation": "Regulation",
+    "publications": "Publications",
+    "services": "Services",
+    "companies": "Companies",
+    "partners": "Partners",
+    "contact": "Contact",
+    "login": "Sign in",
+    "account": "My account",
+    "admin": "Administration",
+    "logout": "Sign out",
+    "menu": "Menu"
+  },
+  "home": {
+    "heroTitle": "Technology intelligence for the Tunisian textile industry",
+    "heroText": "CRT Intelligence brings together the monitoring, analysis and expertise of CETTEX's Technology Resource Centre to help textile and apparel companies anticipate technological, regulatory and market change.",
+    "ctaWatch": "Explore tech watch",
+    "ctaSpace": "Industry space",
+    "domainsTitle": "Watch domains",
+    "domainsText": "The textile taxonomy that structures how information is collected and analysed.",
+    "latestTitle": "Latest information",
+    "latestEmpty": "Automated collection is being set up. The first verified items will appear here.",
+    "pillars": {
+      "anticipate": "Anticipate",
+      "anticipateText": "Spot the technologies and regulations that will reshape the sector early.",
+      "analyze": "Analyse",
+      "analyzeText": "Qualify sources, summarise and classify each item with its references.",
+      "innovate": "Innovate",
+      "innovateText": "Identify innovation opportunities for textile companies.",
+      "connect": "Connect",
+      "connectText": "Match industrial needs with CRT expertise."
+    }
+  },
+  "section": {
+    "empty": "Nothing published yet.",
+    "emptyHint": "Content will appear once collected, analysed and validated by CRT experts.",
+    "news": "News from the textile sector and CRT.",
+    "watch": "Qualified technology watch sheets.",
+    "innovations": "Innovation observatory and technology radar.",
+    "regulation": "Regulatory changes verified by experts.",
+    "publications": "CRT bulletins, technology sheets and reports.",
+    "companies": "Directory of registered partner companies.",
+    "partners": "CRT's national and international partners."
+  },
+  "about": {
+    "title": "The Technology Resource Centre",
+    "text": "CETTEX's CRT supports Tunisian textile and apparel companies through technology watch, technical expertise and technology transfer. This page will be completed with the official presentation approved by management.",
+    "pending": "Institutional content awaiting approval."
+  },
+  "services": {
+    "title": "Service catalogue",
+    "pending": "The official CRT service catalogue is being inventoried. No service is shown until it has been validated."
+  },
+  "contact": {
+    "title": "Contact",
+    "pending": "Official contact details and the request form will be published after approval. To make a request, create an account in the industry space."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "email": "Email address",
+    "password": "Password",
+    "fullName": "Full name",
+    "forgot": "Forgot password?",
+    "sendReset": "Send link",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already registered?",
+    "checkEmail": "Check your inbox to confirm your address.",
+    "resetSent": "If an account exists, a reset link has been sent.",
+    "notConfigured": "Authentication is not configured.",
+    "passwordHint": "At least 10 characters.",
+    "error": "Something went wrong."
+  },
+  "account": {
+    "title": "My account",
+    "organization": "Organisation",
+    "jobTitle": "Job title",
+    "language": "Preferred language",
+    "roles": "Roles",
+    "save": "Save",
+    "saved": "Profile saved."
+  },
+  "admin": {
+    "title": "Administration",
+    "dashboard": "Dashboard",
+    "categories": "Taxonomy",
+    "users": "Users and roles",
+    "forbidden": "Restricted access.",
+    "stats": {
+      "categories": "Active domains",
+      "proposed": "Proposed domains",
+      "users": "Users",
+      "staff": "CRT team"
+    },
+    "cat": {
+      "add": "Add a domain",
+      "slug": "Identifier",
+      "nameFr": "Name (FR)",
+      "nameEn": "Name (EN)",
+      "nameAr": "Name (AR)",
+      "status": "Status",
+      "active": "Active",
+      "proposed": "Proposed",
+      "archived": "Archived",
+      "parent": "Parent domain",
+      "none": "None"
+    },
+    "usr": {
+      "grant": "Grant",
+      "revoke": "Revoke",
+      "name": "Name",
+      "roles": "Roles"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "error": "Error",
+    "retry": "Retry",
+    "demo": "Demo data"
+  },
+  "footer": {
+    "rights": "CRT-CETTEX — Textile Technical Centre, Tunisia",
+    "free": "Built on free and open tools."
+  }
+}

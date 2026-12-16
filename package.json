@@ -1,0 +1,15 @@
+{
+  "name": "crt-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CRT Intelligence — plateforme de veille technologique et d'intelligence industrielle du CRT-CETTEX",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "test": "npm run test -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "lint": "npm run lint -w apps/web"
+  },
+  "engines": { "node": ">=20" }
+}

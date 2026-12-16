@@ -1,0 +1,23 @@
+# AGENT_CONTEXT — CRT Intelligence
+
+**À lire en premier à chaque session**, puis `PROGRESS.md`, `NEXT_ACTIONS.md`, `git log`.
+
+## Identité
+Plateforme institutionnelle de veille technologique, d'intelligence industrielle et de collaboration du **CRT-CETTEX (Tunisie)** pour le textile-habillement. Signature : *Anticiper. Analyser. Innover. Connecter.*
+
+## Infrastructure
+- Dépôt : github.com/belloumi79/CRT-Intelligence (public) — branches `main` (stable), `develop`, `feature/*`, `fix/*`
+- Supabase : `lyfylxnnjoozroqdsmlc` (eu-west-1, Free)
+- Cloudflare : compte `5f4ff992c84d188bc6ad5e53d828d1eb`, Pages `crt-intelligence` → https://crt-intelligence.pages.dev
+
+## Contraintes non négociables
+Budget 0 TND · aucune carte · aucun abonnement · aucune API IA payante · aucune clé secrète dans le code · aucune suppression/migration destructive sans autorisation · aucune publication réglementaire non vérifiée · aucune prestation CRT inventée · RLS jamais désactivée · pas de cron pour empêcher la pause Supabase.
+
+## Validation explicite requise avant
+Suppression de table/données, reset Supabase, modification de sécurité sensible, publication institutionnelle, envoi aux entreprises, migration destructive, service payant, permissions admin, version majeure.
+
+## Architecture (résumé)
+React/TS/Vite/Tailwind (Pages) → Supabase (Postgres+RLS+Auth+Storage+pgvector) ; Python sur GitHub Actions pour la collecte ; Workers pour API légère ; IA via interface abstraite (none/ollama/supabase-gte). Détails : `docs/ARCHITECTURE.md`.
+
+## État général (16/12/2026)
+Phase 0 terminée. Phase 1 livrée en préproduction (socle, auth, rôles, admin). Push GitHub en attente de la clé de déploiement.

@@ -1,0 +1,138 @@
+{
+  "brand": {
+    "name": "CRT Intelligence",
+    "org": "CRT-CETTEX · Tunisie",
+    "tagline": "Anticiper. Analyser. Innover. Connecter."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "Le CRT",
+    "news": "Actualités",
+    "watch": "Veille",
+    "innovations": "Innovations",
+    "regulation": "Réglementation",
+    "publications": "Publications",
+    "services": "Prestations",
+    "companies": "Entreprises",
+    "partners": "Partenaires",
+    "contact": "Contact",
+    "login": "Connexion",
+    "account": "Mon compte",
+    "admin": "Administration",
+    "logout": "Déconnexion",
+    "menu": "Menu"
+  },
+  "home": {
+    "heroTitle": "La veille technologique au service de l'industrie textile tunisienne",
+    "heroText": "CRT Intelligence réunit la veille, l'analyse et l'expertise du Centre de Ressources Technologiques du CETTEX pour aider les entreprises du textile-habillement à anticiper les évolutions technologiques, réglementaires et des marchés.",
+    "ctaWatch": "Explorer la veille",
+    "ctaSpace": "Espace industriel",
+    "domainsTitle": "Domaines de veille",
+    "domainsText": "La taxonomie textile qui structure la collecte et l'analyse des informations.",
+    "latestTitle": "Dernières informations",
+    "latestEmpty": "La collecte automatisée est en cours de mise en place. Les premières informations vérifiées apparaîtront ici.",
+    "pillars": {
+      "anticipate": "Anticiper",
+      "anticipateText": "Repérer tôt les technologies et réglementations qui transformeront la filière.",
+      "analyze": "Analyser",
+      "analyzeText": "Qualifier les sources, résumer et classer chaque information avec ses références.",
+      "innovate": "Innover",
+      "innovateText": "Identifier les opportunités d'innovation pour les entreprises textiles.",
+      "connect": "Connecter",
+      "connectText": "Mettre en relation les besoins industriels et les compétences du CRT."
+    }
+  },
+  "section": {
+    "empty": "Aucun contenu publié pour le moment.",
+    "emptyHint": "Les contenus apparaîtront après collecte, analyse et validation par les experts du CRT.",
+    "news": "Actualités du secteur textile et du CRT.",
+    "watch": "Fiches de veille technologique qualifiées.",
+    "innovations": "Observatoire des innovations et radar technologique.",
+    "regulation": "Évolutions réglementaires vérifiées par les experts.",
+    "publications": "Bulletins, fiches technologiques et rapports du CRT.",
+    "companies": "Annuaire des entreprises partenaires inscrites.",
+    "partners": "Partenaires nationaux et internationaux du CRT."
+  },
+  "about": {
+    "title": "Le Centre de Ressources Technologiques",
+    "text": "Le CRT du CETTEX accompagne les entreprises tunisiennes du textile-habillement par la veille, l'expertise technique et le transfert de technologies. Cette page sera complétée avec la présentation officielle validée par la direction.",
+    "pending": "Contenu institutionnel en attente de validation."
+  },
+  "services": {
+    "title": "Catalogue des prestations",
+    "pending": "Le catalogue officiel des prestations du CRT est en cours d'inventaire. Aucune prestation n'est affichée tant qu'elle n'a pas été validée."
+  },
+  "contact": {
+    "title": "Contact",
+    "pending": "Les coordonnées officielles et le formulaire de demande seront publiés après validation. Pour une demande, créez un compte dans l'espace industriel."
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "fullName": "Nom complet",
+    "forgot": "Mot de passe oublié ?",
+    "sendReset": "Envoyer le lien",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Déjà inscrit ?",
+    "checkEmail": "Vérifiez votre boîte e-mail pour confirmer votre adresse.",
+    "resetSent": "Si un compte existe, un lien de réinitialisation a été envoyé.",
+    "notConfigured": "Le service d'authentification n'est pas configuré.",
+    "passwordHint": "10 caractères minimum.",
+    "error": "Une erreur est survenue."
+  },
+  "account": {
+    "title": "Mon compte",
+    "organization": "Organisation",
+    "jobTitle": "Fonction",
+    "language": "Langue préférée",
+    "roles": "Rôles",
+    "save": "Enregistrer",
+    "saved": "Profil enregistré."
+  },
+  "admin": {
+    "title": "Administration",
+    "dashboard": "Tableau de bord",
+    "categories": "Taxonomie",
+    "users": "Utilisateurs et rôles",
+    "forbidden": "Accès réservé.",
+    "stats": {
+      "categories": "Domaines actifs",
+      "proposed": "Domaines proposés",
+      "users": "Utilisateurs",
+      "staff": "Équipe CRT"
+    },
+    "cat": {
+      "add": "Ajouter un domaine",
+      "slug": "Identifiant",
+      "nameFr": "Nom (FR)",
+      "nameEn": "Nom (EN)",
+      "nameAr": "Nom (AR)",
+      "status": "Statut",
+      "active": "Actif",
+      "proposed": "Proposé",
+      "archived": "Archivé",
+      "parent": "Domaine parent",
+      "none": "Aucun"
+    },
+    "usr": {
+      "grant": "Attribuer",
+      "revoke": "Retirer",
+      "name": "Nom",
+      "roles": "Rôles"
+    }
+  },
+  "common": {
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "error": "Erreur",
+    "retry": "Réessayer",
+    "demo": "Données de démonstration"
+  },
+  "footer": {
+    "rights": "CRT-CETTEX — Centre Technique du Textile, Tunisie",
+    "free": "Plateforme construite sur des outils libres et gratuits."
+  }
+}
