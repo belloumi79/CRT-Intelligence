@@ -16,4 +16,6 @@
 | TD-13 | 16/12/2026 | Contrôle de publication par trigger (pas seulement RLS) | La RLS ne distingue pas les colonnes modifiées ; le trigger bloque la transition vers validé/publié |
 | TD-14 | 16/12/2026 | Mot de passe minimum serveur maintenu à 6 (décision utilisatrice), 10 imposé côté interface | Choix de l'utilisatrice |
 | TD-15 | 16/12/2026 | SMTP Brevo (gratuit, 300 e-mails/jour) pour Supabase Auth, saisi par l'utilisatrice | Aucun secret manipulé par l'agent |
+| TD-16 | 16/12/2026 | Moteur de veille en Edge Function Supabase (TypeScript/Deno) planifiée par pg_cron, au lieu de Python sur GitHub Actions | La clé de service est disponible nativement dans la fonction : aucun secret à copier dans GitHub ; gratuit ; Python reste possible pour des traitements lourds |
+| TD-17 | 16/12/2026 | Aucune publication automatique ; seuil de pertinence 0,4 pour la file de relecture | Validation humaine obligatoire (charte) |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |

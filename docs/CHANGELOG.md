@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] — 16/12/2026
+### Ajouté
+- Moteur de veille : Edge Function `collect` planifiée chaque heure (pg_cron + pg_net, secret dans Vault).
+- Connecteurs Crossref, OpenAlex, DOAJ, Europe PMC, arXiv, RSS/Atom ; déduplication ; classification par mots-clés ; score de pertinence.
+- Migration 0003 : mots-clés de classification par domaine, extensions pg_cron/pg_net.
+- Administration : historique des collectes, pertinence, source et domaines sur chaque document.
+- 13 tests du moteur (`npm run test:engine`).
+### Résultat du premier passage
+- 74 documents collectés (67 à relire, 7 hors file) depuis DOAJ, Crossref et Europe PMC ; OpenAlex et arXiv refusés pour quota (429).
+
 ## [0.2.0] — 16/12/2026
 ### Ajouté
 - Migration 0002 : entreprises, sources, documents (plein texte FR/EN/AR sans accents), classification, collectes ; workflow de validation protégé ; 18 tests RLS.

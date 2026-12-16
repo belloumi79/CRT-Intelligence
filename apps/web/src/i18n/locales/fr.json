@@ -186,6 +186,10 @@
       "published": "Publié",
       "rejected": "Rejeté",
       "archived": "Archivé"
-    }
+    },
+    "relevance": "Pertinence",
+    "autoClass": "Classement automatique par mots-clés, à vérifier",
+    "jobs": "Dernières collectes",
+    "jobCounts": "Trouvés / nouveaux / doublons"
   }
 }
