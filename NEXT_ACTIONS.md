@@ -1,7 +1,7 @@
 # NEXT_ACTIONS (par priorité)
 
 ## Utilisatrice
-1. Clé OpenAlex gratuite créée le 16/12/2026 (finit par ITPw) et stockée en secret `OPENALEX_API_KEY` : cliquer le lien de l'e-mail « Activate your OpenAlex API key » avant le 23/12/2026 14:58 CET. Tant que ce n'est pas fait, OpenAlex répond 403.
+1. ✅ Clé OpenAlex gratuite activée le 16/12/2026 (secret `OPENALEX_API_KEY`) ; collecte OpenAlex opérationnelle.
 2. Indiquer des flux RSS fiables à suivre (CRT, ministère, CETTEX, presse textile, UE) — l'agent n'invente pas de sources institutionnelles.
 3. Activer la 2FA Cloudflare / GitHub / Supabase.
 
