@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Secteur textile, Tunisia textile | Infoth&egrave;que</title>
+<meta name="description" content="D&eacute;couvrez dans cette page les documents qui concernent le secteur textile, tels que les &eacute;tudes de march&eacute;, les &eacute;tudes prospectives." />
+<link rel="shortcut icon" type="image/png" href="http://www.tunisiatextile.com.tn/resources/img/png/favicon.png"/>
+
+
+    <link href='https://fonts.googleapis.com/css?family=Roboto+Condensed:400,300,100' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Roboto:400,500,300,100' rel='stylesheet' type='text/css'>
+<link href="http://www.tunisiatextile.com.tn/resources/static/fr/css/site.css" rel="stylesheet">
+<link href="http://www.tunisiatextile.com.tn/resources/static/css/owl.carousel.css" rel="stylesheet">
+<link href="http://www.tunisiatextile.com.tn/resources/static/css/owl.theme.css" rel="stylesheet">
+<link href="http://www.tunisiatextile.com.tn/resources/static/css/simple-slider.css" rel="stylesheet" type="text/css" />
+<link href="http://www.tunisiatextile.com.tn/resources/static/css/simple-slider-volume.css" rel="stylesheet" type="text/css" />
+
+<!--[if IE ]>
+<style>
+    * {letter-spacing:normal}
+</style>
+<![endif]-->
+<link href="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/jqtransform.css" type="text/css" rel="stylesheet" />
+<link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">
+
+
+<!--<link href='https://fonts.googleapis.com/css?family=Roboto+Condensed' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Roboto:400,100' rel='stylesheet' type='text/css'>
+<link href="http://www.tunisiatextile.com.tn/resources/static/fr/datepicker/themes/base/ui.all.css" type="text/css" rel="stylesheet" />-->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M3HVK6L');</script>
+<!-- End Google Tag Manager --><script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+<script type="text/javascript" src="http://www.tunisiatextile.com.tn/resources/static/js/owl.carousel.js"></script>
+<script type="text/javascript" src="http://www.tunisiatextile.com.tn/resources/static/js/functions.js"></script>
+<script src="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/jquery.jqtransform.js"></script>
+<script src="http://www.tunisiatextile.com.tn/resources/static/fr/js/jquery.validationEngine-fr.js" type="text/javascript" charset="utf-8"></script>
+<script src="http://www.tunisiatextile.com.tn/resources/static/fr/js/jquery.validationEngine.js" type="text/javascript" charset="utf-8"></script>
+<script src="http://www.tunisiatextile.com.tn/resources/js/jquery.simplemodal.js" type="text/javascript" charset="utf-8"></script>
+<script src="http://www.tunisiatextile.com.tn/resources/static/js/simple-slider.js"></script>
+
+
+<link href='https://fonts.googleapis.com/css?family=Roboto+Condensed' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Roboto:400,100' rel='stylesheet' type='text/css'>
+<link href="http://www.tunisiatextile.com.tn/resources/static/fr/datepicker/themes/base/ui.all.css" type="text/css" rel="stylesheet" />
+<script type="text/javascript" src="http://www.tunisiatextile.com.tn/resources/static/fr/datepicker/ui/ui.core.js"></script> 
+<script type="text/javascript"> 
+$(document).ready(function(){
+   		$( "#DP,#DR" ).datepicker({
+			showOn: "both",
+   		    buttonImageOnly: true,
+			changeMonth: true,
+			changeYear: true,
+			dateFormat: 'yy-mm-dd',
+			defaultDate: "+1w",
+			minDate : null,
+			maxDate : null,
+			numberOfMonths: 1,
+			buttonImage: 'http://www.tunisiatextile.com.tn/resources/static/fr/image/gif/icon_agenda.gif' // URL for trigger button image
+		});		
+		$( "#dateEcheance" ).datepicker({
+			showOn: "both",
+   		    buttonImageOnly: true,
+			changeMonth: true,
+			changeYear: true,
+			dateFormat: 'yy-mm-dd',
+			defaultDate: "+1w",
+			minDate : null,
+			maxDate : null,
+			numberOfMonths: 1
+		});		
+   });
+</script>
+
+
+
+<script type="text/javascript"> 
+$(document).ready(function(){
+	//pop_alert();	
+	add_fav() ;
+	setActifAlerte();
+	deleteMultiAlerte();
+	check_all_alert();
+	deleteMultiFav();
+	check_all_fav();
+	getListCategorisation();
+	basic_annonce();
+	delete_annonce();
+	$('a#reset_captcha').live('click',function(){
+		$.ajax({
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/contact/contact/generate_captcha',
+					success: function(result){	
+						$('.img_captcha').html(result);
+					},					
+				})
+	});	
+	
+	
+	/*$(".add_alert").click(function(){
+	 
+	 		var  sData   = $("#form_alerte").serializeArray();
+			var  sfData  = ;
+			$.ajax({	
+					
+					type: 'POST',
+					url: '',
+					data: {filtre     : ,
+						   sData      : sData,
+						   sfData	  : sfData,
+						   codeMembre : 1,
+						   module	  : ''
+						    
+					},
+					success: function(result){
+					$(".simplemodal-close").click() ;
+					$(".middleSideIndexPadding").html(result);
+					$('form.frm').jqTransform();
+					setActifAlerte();
+					deleteMultiAlerte();
+					check_all_alert();
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 	 
+    });*/
+/*
+ $(function() {
+		var modul = $('#modul').val();	
+		// console.log(modul) ;
+		
+				$( "#search" ).autocomplete({	
+		  source:'http://www.tunisiatextile.com.tn/fr/pub/infotheque/infotheque/search_infotheque',
+		 type:"GET",
+		 data:{
+			 modul:modul
+		 },
+		 select: function( event, ui ) {
+      		  $( "#search" ).val( ui.item.label );
+      		 return false;
+     	 },
+		 select: function( event, ui ) {
+        $( "#search" ).val( ui.item.nom );
+        $( "#search-id" ).val( ui.item.value );
+        $( "#search-icon" ).attr( "src", "images/" + ui.item.icon );
+ 
+        return false;
+      }
+	}).data( "ui-autocomplete" )._renderItem = function( ul, item ) {
+	  
+	  //$("#categorie").removeClass("validate[required]") ;
+      return $( "<li>" )
+        .append( "<a>" + item.nom + "<br></a>" )
+        .appendTo( ul );
+		
+    };
+});
+*/
+	
+ $('form.frm').jqTransform();
+ $(".frm_contact").validationEngine();
+ $(".frm").validationEngine();
+ $(".frm_contact").jqTransform();
+ $(".frm_newsletter").validationEngine();
+ $("#form_alerte").validationEngine();
+
+
+});
+  
+function triListe(val, url) {
+	$.ajax({	
+			type: 'POST',
+			url: 'http://www.tunisiatextile.com.tn/fr/pub/entreprise/tri',
+			data: { tri  : val},
+			success: function(data){
+				if(data == 1) {
+					$(location).attr('href',url);
+				}
+			},
+			error: function(xhr, ajaxOptions, thrownError){
+				
+			} 
+	}); 	
+}
+  
+function getListCategorisation (id){
+	$.ajax({	
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/alerte/getCategorisationByRubrique',
+					data: { id  : id},
+					success: function(result){
+						console.log(result) ;
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 	
+	}
+function setActifAlerte(){	
+ $(".set_actif").click(function(){
+	 var etat = $(this).attr('rel') ;
+	 var id = $(this).attr('rel_id') ;
+	 $.ajax({	
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/alerte/set_actif_alerte',
+					data: {etat     : etat,
+						   id      	: id
+					},
+					success: function(result){
+						var res = parseInt(result) ;
+						var d = $(this).attr('rel') ;
+						
+						$("#"+id+"_link_act").html('') ;
+						if (res==1){
+							var img = "http://www.tunisiatextile.com.tn/resources/static/fr/image/gif/etat_dispo.gif"  ;
+							$("#"+id+"_link_act").attr('rel','0');
+							$("#"+id+"_link_act").html("<img src='"+img+"' alt=''>") ;
+						}else{
+							var img = "http://www.tunisiatextile.com.tn/resources/static/fr/image/gif/etat_ndispo.gif"  ;
+							$("#"+id+"_link_act").attr('rel','1');
+							$("#"+id+"_link_act").html("<img src='"+img+"' alt=''>") ;
+						}
+						
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 	 
+	 
+  });}
+  
+function check_all_alert (){
+	 $("#check_all_alert").click(function(){
+		  
+		$(".check_alert").each(function(){
+			 if($(this).prev('a').hasClass('jqTransformChecked')){
+				 $(this).prev('a').removeClass("jqTransformChecked") ;
+			 }else{
+				 $(this).prev('a').addClass("jqTransformChecked") ;
+			}
+		})
+	 });
+ } 
+ 
+function deleteMultiAlerte(){
+	
+	  	$("#delete_alerte_btn").click(function(){
+		$('.fixedBg').show();
+		$('body').css('overflow', 'hidden');
+		 var listeAlerte = Array() ;
+	   $('.check_alert').each(function() { //loop through each checkbox
+	   		console.log($(this).prev('a').attr('class'));
+	         if($(this).prev('a').hasClass('jqTransformChecked') && !$(this).hasClass('parent')){  //select all checkboxes with class "checkbox1"    
+				 id = $(this).val();
+				 listeAlerte.push(id);
+			 }
+           });
+	   	$.ajax({	
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/alerte/dele_alertes',
+					data: {myJsonString  :  listeAlerte},
+					success: function(result){
+					$('body').css('overflow', 'auto');
+					$('.fixedBg').hide();
+					$(".middleSideIndexPadding").html('');
+					$(".middleSideIndexPadding").html(result);
+					$('form.frm').jqTransform();
+					setActifAlerte();
+					deleteMultiAlerte();
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 
+	 });
+	} 
+		
+
+/**/
+  
+function check_all_fav (){
+	 $("#check_all_fav").click(function(){
+		$(".check_favoris").each(function(){
+			 if($(this).prev('a').hasClass('jqTransformChecked')){
+				 $(this).prev('a').removeClass("jqTransformChecked") ;
+			 }else{
+				 $(this).prev('a').addClass("jqTransformChecked") ;
+			}
+		})
+	 });
+ } 
+ 
+function deleteMultiFav(){
+	
+	  	$("#delete_favoris_btn").click(function(){
+		$('.fixedBg').show();
+		$('body').css('overflow', 'hidden');
+		var listeFav = Array() ;
+	    $('.check_favoris').each(function() { //loop through each checkbox
+	   		console.log($(this).prev('a').attr('class'));
+	         if($(this).prev('a').hasClass('jqTransformChecked') && !$(this).hasClass('parent')){  //select all checkboxes with class "checkbox1"    
+				 id = $(this).val();
+				 listeFav.push(id);
+			 }
+        });
+	   	$.ajax({	
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/favoris/dele_favoris',
+					data: {myJsonString  :  listeFav},
+					success: function(result){
+					$('body').css('overflow', 'auto');
+					$('.fixedBg').hide();
+					$(".middleSideIndexPadding").html('');
+					$(".middleSideIndexPadding").html(result);
+					$('form.frm').jqTransform();					
+					deleteMultiFav();
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 
+	 });
+	} 
+	
+function add_fav (){	
+	$("#fav_link").click(function(){
+		
+	if ($(this).hasClass("rate_act") ){
+
+		eval ('var data ='+ $(this).attr("data-params"));
+		$.ajax({	
+					
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/infotheque/infotheque/rate',
+					data: data,
+					success: function(result){	
+					$("#fav_link").removeClass("rate_act") ;
+					$("#fav_link").addClass("rate_active") ;
+					$("a#fav_link").attr("data-params",result);
+					console.log(result);					
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 	 
+	
+
+		}else{
+		// to remove favs
+		eval ('var data ='+ $(this).attr("data-params"));
+		$.ajax({	
+					
+					type: 'POST',
+					url: 'http://www.tunisiatextile.com.tn/fr/pub/actualite/rate',
+					data: data,
+					success: function(result){	
+					$("#fav_link").removeClass("rate_active") ;
+					$("#fav_link").addClass("rate_act") ;
+					console.log("removed") ;
+					$("a#fav_link").attr("data-params",result);
+					//console.log(result);					
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						
+					} 
+				}); 	 
+		}
+	})
+}
+
+function basic_annonce() {
+	$(".div_popup1").hide();
+	$(".basic_mesannonce").click(function() {
+		bloc = $(this).attr('rel');
+		T_rel = bloc.split('_');
+		if(T_rel[1] == 1) {
+			$('.div_popup1').show();
+			$('#annonce_c').val(T_rel[0]);
+		}
+        $("#basic-modal-content").modal();
+    });
+}
+
+function delete_annonce() {
+	$("#supp_annonce").click(function() {
+	    $('.fixedBg').show();
+		$.ajax({
+				type: 'POST',
+				data:{id:$('#annonce_c').val()},
+				url: 'http://www.tunisiatextile.com.tn/fr/pub/oppAffaire/partenaire/delete_mannonce',
+				success: function(data){
+					if(data != ''){
+						$('body').css('overflow', 'auto');
+						$('.fixedBg').hide();
+						$(".simplemodal-close").click();
+						$(".middleSideIndexPadding").html('');
+						$(".middleSideIndexPadding").html(data);						
+						$('form.frm').jqTransform();
+						basic_annonce();
+						delete_annonce();
+					}
+				}				
+		});
+    });
+}
+
+</script>
+
+
+<!--[if lt IE 9]>
+<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+ 
+</head>
+<body>
+<!-- Go to www.addthis.com/dashboard to customize your tools -->
+<script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-60493c2246685153"></script>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M3HVK6L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header>
+  <div class="topHeader">
+    <div class="topHeaderContent clear">
+      <div class="menuHeader">
+         		        <ul><li>
+                <a  href="http://www.tunisiatextile.com.tn/fr/pub/qui-sommes-nous/23" class="">Qui sommes-nous ?</a><span>|</span>			           <a  href="http://www.tunisiatextile.com.tn/fr/pub/mentions-legales/24" class="">Mentions légales</a><span>|</span>			           <a  href="http://www.tunisiatextile.com.tn/fr/pub/liens-utiles/50" class="">Liens utiles</a><span>|</span>			           <a  href="http://www.tunisiatextile.com.tn/fr/pub/contact/51" class="">Contact</a>			        </li></ul>
+</div>      <div class="divRecherche">
+      <a href="#?" class="ouvre_recherche">Recherche</a>
+        <div class="containerRecherche">
+          <form action="http://www.tunisiatextile.com.tn/fr/pub/search/google" method="get">
+            <input name="q" type="text" class="inputRecherche" placeholder='Recherche'>
+            <input name="" type="submit" class="submitRecherche" value="">
+          </form>
+        </div>
+        <a href="http://www.tunisiatextile.com.tn/fr/pub/search/recherche_avancee" class="rechercheAvance">Recherche avancée</a></div>
+    </div>
+  </div>
+  <div class="contentHeader2">
+    <div class="contentHeader2Padd clear">
+      <div class="textLogo">
+        <h1><a href="http://www.tunisiatextile.com.tn/fr/pub"><img src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/logo.png"  alt="Tunisie Textile"></a></h1>
+        <div class="accLogo">Plateforme d'information <br>pour les acteurs du secteur textile tunisien</div>
+      </div>
+      
+      <div class="espacePerso"> <span class="pictoUser"></span> <a href="#?" class="ouvre_espacpro">Espace personnel</a>
+        <div class="espacePersoBorder">
+                    <div class="titrePadding"><h2 class="titreEsPeso"><strong>Espace personnel</strong></h2><span class="sSep">|</span><a href="http://www.tunisiatextile.com.tn/fr/pub/inscription?u=http%3A%2F%2Fwww.tunisiatextile.com.tn%2Ffr%2Fpub%2Finfotheque%2F5" class="linkInscription">Inscription</a><span class="sSep">|</span><a href="http://www.tunisiatextile.com.tn/fr/pub/mot-de-passe-oubliee" class="linkCodeOublie">Code d'acces oubliés ?</a></div>
+          <div class="formPerso">
+            <form id="frmlogin" action="http://www.tunisiatextile.com.tn/fr/pub/authentification?u=http%3A%2F%2Fwww.tunisiatextile.com.tn%2Ffr%2Fpub%2Finfotheque%2F5" method="post">              
+              <div class="divLogin">
+                <div class="divLoginPadding">
+                  <input name="login" id="login" type="text">
+                </div>
+              </div>
+              <div class="divPassword">
+                <div class="divLoginPadding">
+                  <input name="pass" id="pass" type="password">
+                </div>
+              </div>
+              <input name="" type="submit" class="submitFormEsP" value="">
+            </form>
+          </div>
+                  </div>
+      </div>
+      
+    </div>
+  </div>
+</header><section>
+  <div class="mainContent">
+    <div class="bodyWrapper">
+      <div class="bodyContent">
+	  	
+<nav class="nav_header"><a href="#?" class="ouvre_menu"></a>
+  <div class="mainMenu">
+    	
+        <ul class="mainMenuListe">
+                 <li class=" "><a  href="http://www.tunisiatextile.com.tn/fr/pub" class="mainMenuLink" style="CSS">Accueil</a></li>
+			            <li class=" "><a  href="http://www.tunisiatextile.com.tn/fr/pub/presentation-du-secteur-textile/48" class="mainMenuLink" >Le secteur textile tunisien</a></li>
+			            <li class=" "><a  href="http://www.tunisiatextile.com.tn/fr/pub/entreprise/41" class="mainMenuLink" >Annuaires</a></li>
+			            <li class=" "><a  href="http://www.tunisiatextile.com.tn/fr/pub/actualites-1/4" class="mainMenuLink" style=" color: darkorange; font-weight: bold;">Actualités</a></li>
+			            <li class=" "><a  href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/5" class="mainMenuLink" >Infothèque</a></li>
+			            <li class="last "><a  href="http://www.tunisiatextile.com.tn/fr/pub/agenda/6" class="mainMenuLink" >Agenda</a></li>
+			        </ul>
+
+  </div>
+</nav>
+	  	        <div class="bgIndex bgInterne">
+          <div class="middleSideIndex">
+            <div class="middleSideIndexPadding"> <h1 class="titreActualite">Infothèque</h1>
+		<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/29"
+					class="linkAct">Programme de Décarbonation des Entreprises Industrielles en Tunisie – Rapport Phase 1</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Programme de Décarbonation des Entreprises Industrielles en Tunisie – Rapport Phase 1"></div>
+			<div class="textAct">La Tunisie s&rsquo;est engag&eacute;e depuis 2015 dans une d&eacute;marche ambitieuse de transition vers un d&eacute;veloppement &agrave; bas carbone et r&eacute;silient aux impacts des changements climatiques. En soumettant sa Contribution D&eacute;termin&eacute;e au niveau National (CDN), le pays s&rsquo;est fix&eacute; l&rsquo;objectif de r&eacute;duire son intensit&eacute; carbone de 45 % d&rsquo;ici 2030 par  ... <span
+					class="textActdate">[ 16-12-2024 ]</span></div>
+			<div class="themeActDomaine">
+										<div><span class="spanDomaineApp">Type du Document</span><span class="textTheme">
+	  <strong>Autres</strong>	  </span></div>
+											<div><span class="spanActivite">Activites</span><span class="textTheme">
+      		  <strong>Fourniture de biens et services</strong>
+      			  <span class="textActiviteD">[
+				  Analyse, essais, Expertise, conseil, Machines, équipements, R&D, prototypage, Recyclage				  ]</span>
+			  		  		  <strong>Production de matières premières et fibres </strong>
+      			  <span class="textActiviteD">[
+				  Recyclées				  ]</span>
+			  		  		  <strong>Production de textiles </strong>
+      			  <span class="textActiviteD">[
+				  Autres , Non tissé, Tissage, Tricotage 				  ]</span>
+			  		        </span></div>
+														<div><span class="spanDomaineApp">Domaines d'application</span><span class="textDomaineApp">
+	  <strong>Habillement homme | </strong><strong>Habillement femme | </strong><strong>Habillement enfant | </strong><strong>Vêtements fonctionnels | </strong><strong>Aménagement de la maison | </strong><strong>Sports et loisirs | </strong><strong>Santé, hygiène | </strong><strong>Transports | </strong><strong>Industrie | </strong><strong>Agriculture, pêche | </strong><strong>Emballage | </strong><strong>Construction, infrastructures | </strong><strong>Environnement | </strong><strong>Mode</strong>	 </span></div>
+								</div>
+		</div>
+				<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/28"
+					class="linkAct">Etude d'evaluation du potentiel d’éco-innovation dans le secteur textile en Tunisie</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Etude d'evaluation du potentiel d’éco-innovation dans le secteur textile en Tunisie"></div>
+			<div class="textAct">Dans le cadre du projet InTex, financ&eacute; par l'Union Europ&eacute;enne avec le soutien du Programme des Nations Unies pour l&rsquo;Environnement (PNUE), une &eacute;tude a &eacute;t&eacute; men&eacute;e sur les pratiques commerciales innovantes et les mod&egrave;les &eacute;conomiques dans la cha&icirc;ne de valeur textile. Cette &eacute;tude s'inscrit dans la composante II du projet,  ... <span
+					class="textActdate">[ 25-11-2024 ]</span></div>
+			<div class="themeActDomaine">
+										<div><span class="spanDomaineApp">Type du Document</span><span class="textTheme">
+	  <strong>Etudes sectorielles</strong>	  </span></div>
+											<div><span class="spanActivite">Activites</span><span class="textTheme">
+      		  <strong>Fourniture de biens et services</strong>
+      			  <span class="textActiviteD">[
+				  Autres , Expertise, conseil, Recyclage				  ]</span>
+			  		        </span></div>
+														<div><span class="spanDomaineApp">Domaines d'application</span><span class="textDomaineApp">
+	  <strong>Environnement</strong>	 </span></div>
+								</div>
+		</div>
+				<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/23"
+					class="linkAct">Study on T/C Economics, Markets and Competition in the EU-MED area (Economic Intelligence)</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Study on T/C Economics, Markets and Competition in the EU-MED area (Economic Intelligence)"></div>
+			<div class="textAct">Avec une consommation de pr&egrave;s de 500 milliards d'euros, l'UE est le plus grand march&eacute; mondial des produits textiles et habillement (TH). L'industrie TH repr&eacute;sente environ 6% de l'emploi dans le secteur manufacturier de l&rsquo;UE et 3,1% des exportations totales des marchandises. C'est le deuxi&egrave;me exportateur au monde de textiles  ... <span
+					class="textActdate">[ 12-05-2020 ]</span></div>
+			<div class="themeActDomaine">
+											</div>
+		</div>
+				<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/24"
+					class="linkAct">Comparative report of the 4 countries involved (Spain, Italy, Tunisia and Egypt)</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Comparative report of the 4 countries involved (Spain, Italy, Tunisia and Egypt)"></div>
+			<div class="textAct">Etude comparative relative &agrave; l&rsquo;industrie textile et habillement au niveau des 4 pays : Espagne, Italie, Tunisie et Egypte&hellip; <span
+					class="textActdate">[ 12-05-2020 ]</span></div>
+			<div class="themeActDomaine">
+											</div>
+		</div>
+				<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/25"
+					class="linkAct">Analyse de la composante de l’approvisionnement en intrant et accessoire dans le secteur du textile et habillement en Tunisie</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Analyse de la composante de l’approvisionnement en intrant et accessoire dans le secteur du textile et habillement en Tunisie"></div>
+			<div class="textAct">L&rsquo;accent est mise sur la connaissance des sources des mati&egrave;res premi&egrave;res (produits et services) que les entreprises du secteur Textile-Habillement tunisien utilisent pour la production dans le processus industriel ainsi que les relations avec leurs fournisseurs&hellip; <span
+					class="textActdate">[ 12-05-2020 ]</span></div>
+			<div class="themeActDomaine">
+											</div>
+		</div>
+				<div class="elemActIndex">
+			<h2><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/view/infotheque/26"
+					class="linkAct">Mediterranean Cross Border Cooperation in the field of Technical Textiles</a></h2>
+			<div class="imgAct"><img
+						src="http://www.tunisiatextile.com.tn/resources/static/fr/image/png/pdf.png"
+						alt="Mediterranean Cross Border Cooperation in the field of Technical Textiles"></div>
+			<div class="textAct">Le but de cette enqu&ecirc;te est d'&eacute;tudier la situation actuelle de l'industrie des textiles techniques dans certains pays europ&eacute;ens et pays du sud de la M&eacute;diterran&eacute;e &agrave; l&rsquo;instar de la Tunisie afin de saisir le potentiel de collaboration entre les entreprises dans le domaine des textiles techniques. <span
+					class="textActdate">[ 12-05-2020 ]</span></div>
+			<div class="themeActDomaine">
+											</div>
+		</div>
+		 <div class="num"><a href="" class="active">1</a><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/5/2">2</a><a href="http://www.tunisiatextile.com.tn/fr/pub/infotheque/5/2">&raquo;</a></div> </div>
+          </div>
+                  <div class="leftSideIndex">
+        	        	        	         </div>
+                   <div class="rightSideIndex">
+		  	      <form action="#?"  id="form_modul" method="post" class="frm" onsubmit="return submitSearchModule(this);">
+  <div class="box_degright">
+  	<!--<a href="#?" class="btn_help basic position1">Aide</a>-->
+    <p class="titr_degright">Recherche</p>
+    <div class="frm_right">
+      <input type="hidden" value="infotheque" name="modul" id="modul">
+      <input type="hidden" value="infotheque" name="slug" id="slug">
+      <div class="clr"></div>
+      <div class="box_contact box_contact_input">
+        <label class="lablel_contact">Mots clés </label>
+        <div class="div_eleminput">
+          <input name="search" id="search" type="text" class="input_contact" value="">
+          <input type="hidden" id="search-id">
+          <p id="search-description"></p>
+        </div>
+      </div>
+      <div class="box_contact box_contact_input">
+        <label class="lablel_contact">Dates </label>
+        <div class="div_eleminput">
+          <div class="elem_inputpicker"> <span class="lab_picker">de :</span>
+            <input name="date_debut" type="text" class="input_contact" id="DP" value="">
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="box_contact box_contact_input box_picker2">
+          <div class="">
+            <div class="elem_inputpicker"> <span class="lab_picker">à : </span>
+              <input name="date_fin" type="text" class="input_contact"  id="DR"value="">
+            </div>
+          </div>
+        </div>
+        <div class="clr"></div>
+      </div>
+      <div class="box_contact box_contact_input"> 
+        <!--<select name="activite" class="">
+          <option value="">Séléctionnez une activité </option>
+                  </select>-->
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr>
+              <td height="24" colspan="2" align="left" valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tbody>
+                            <tr>
+                              <td class="text"><div class="label_selectswitch" id="text_metier" onclick="switchMenuSansIcone('div_metier_');">Sélectionnez des activités</div></td>
+                              <td width="10" class="text"><a href="#?" onclick="switchMenuSansIcone('div_metier_');"><img src="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/img/select_right.gif"  alt="" name="down" id="down"/></a></td>
+                            </tr>
+                          </tbody>
+                        </table></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div id="div_metier_" style="display: none; ">
+                  <div id="div_metier" style="display:block;  background-color:#FFFFFF; border:#cccccc 1px solid; padding:10px;">
+                    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                      <tbody>
+                        <tr>
+                          <td><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            </table></td>
+                        </tr>
+                      <input type="hidden" name="nbr_metier" id="nbr_metier" value="0">
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/collapse.gif" name="img_header_28" width="16" height="16" border="0" align="absmiddle" id="img_header_28"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_28')" ><strong id="tabActivite_28">Confection</strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="28"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_28" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/collapse.gif" name="img_header_29" width="16" height="16" border="0" align="absmiddle" id="img_header_29"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_29')" ><strong id="tabActivite_29">Distribution</strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="29"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_29" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/collapse.gif" name="img_header_27" width="16" height="16" border="0" align="absmiddle" id="img_header_27"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_27')" ><strong id="tabActivite_27">Ennoblissement, finissage</strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="27"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_27" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?" onclick="javascript:switchMenu('div_liste_metier_30','img_header_30')"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/expand.gif" name="img_header_30" width="16" height="16" border="0" align="absmiddle" id="img_header_30"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_30')" ><strong id="tabActivite_30">Fourniture de biens et services</strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="30"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_30" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="36"></td>
+                                  <td class="text"><span id="tabActivite_36">Analyse, essais</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="38"></td>
+                                  <td class="text"><span id="tabActivite_38">Autres </span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="33"></td>
+                                  <td class="text"><span id="tabActivite_33">Création, design, stylisme</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="35"></td>
+                                  <td class="text"><span id="tabActivite_35">Expertise, conseil</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="39"></td>
+                                  <td class="text"><span id="tabActivite_39">Logiciel</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="31"></td>
+                                  <td class="text"><span id="tabActivite_31">Machines, équipements</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="34"></td>
+                                  <td class="text"><span id="tabActivite_34">R&D, prototypage</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="37"></td>
+                                  <td class="text"><span id="tabActivite_37">Recyclage</span></td>
+                                </tr>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?" onclick="javascript:switchMenu('div_liste_metier_15','img_header_15')"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/expand.gif" name="img_header_15" width="16" height="16" border="0" align="absmiddle" id="img_header_15"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_15')" ><strong id="tabActivite_15">Production de fils</strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="15"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_15" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="19"></td>
+                                  <td class="text"><span id="tabActivite_19">Autres </span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="16"></td>
+                                  <td class="text"><span id="tabActivite_16">Filage </span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="17"></td>
+                                  <td class="text"><span id="tabActivite_17">Filature</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="18"></td>
+                                  <td class="text"><span id="tabActivite_18">Rotordage</span></td>
+                                </tr>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?" onclick="javascript:switchMenu('div_liste_metier_9','img_header_9')"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/expand.gif" name="img_header_9" width="16" height="16" border="0" align="absmiddle" id="img_header_9"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_9')" ><strong id="tabActivite_9">Production de matières premières et fibres </strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="9"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_9" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="14"></td>
+                                  <td class="text"><span id="tabActivite_14">Composites</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="12"></td>
+                                  <td class="text"><span id="tabActivite_12">Minérales</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="13"></td>
+                                  <td class="text"><span id="tabActivite_13">Recyclées</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="11"></td>
+                                  <td class="text"><span id="tabActivite_11">Synthétiques</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="10"></td>
+                                  <td class="text"><span id="tabActivite_10">Végétales ou animales</span></td>
+                                </tr>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                            <tr>
+                        <td><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8"><a href="#?" onclick="javascript:switchMenu('div_liste_metier_20','img_header_20')"  class="text" style="text-decoration:none"> <img src="http://www.tunisiatextile.com.tn/resources/static/image/gif/expand.gif" name="img_header_20" width="16" height="16" border="0" align="absmiddle" id="img_header_20"> </a></td>
+                                <td width="5"></td>
+                                <td ><a href="#?" style="color:#072469;" onclick="javascript:switchMenuSansIcone('div_liste_metier_20')" ><strong id="tabActivite_20">Production de textiles </strong> </a>
+                                  <input type="checkbox"  name="tabActivite[]" id="tabActivite[]" class="validate[minCheckbox[1]]" value="20"  /></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div id="div_liste_metier_20" class="elemcheck_filterleft" style="display:none;">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="26"></td>
+                                  <td class="text"><span id="tabActivite_26">Autres </span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="25"></td>
+                                  <td class="text"><span id="tabActivite_25">Broderie</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="24"></td>
+                                  <td class="text"><span id="tabActivite_24">Non tissé</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="21"></td>
+                                  <td class="text"><span id="tabActivite_21">Tissage</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="22"></td>
+                                  <td class="text"><span id="tabActivite_22">Tressage</span></td>
+                                </tr>
+                                                                <tr id="td_metier0">
+                                  <td width="10"></td>
+                                  <td width="10"><input type="checkbox" name="tabActivite[]"   class="validate[minCheckbox[1]]" id="tabActivite[]" value="23"></td>
+                                  <td class="text"><span id="tabActivite_23">Tricotage </span></td>
+                                </tr>
+                                                              </tbody>
+                            </table>
+                          </div></td>
+                      </tr>
+                                          </table>
+                  </div>
+                </div>
+            </tr>
+        </table>
+      </div>
+      <div class="box_contact box_contact_input">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr>
+              <td height="24" colspan="2" align="left" valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tbody>
+                            <tr>
+                              <td class="text"><div class="label_selectswitch" id="text_domaineapp" onclick="switchMenuSansIcone('div_domaineapp_');">
+                                  Sélectionnez des domaines d'applications
+                                </div></td>
+                              <td width="10" class="text"><a href="#?" onclick="switchMenuSansIcone('div_domaineapp_');"><img src="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/img/select_right.gif"  alt="" name="down" id="down"/></a></td>
+                            </tr>
+                          </tbody>
+                        </table></td>
+                    </tr>
+                  </tbody>
+                </table>
+              <div class="min_selectright">  <div id="div_domaineapp_" style="display: none; ">
+                  <div id="div_domaineapp" style="display:block;  background-color:#FFFFFF; border:#cccccc 1px solid; padding:10px;">
+                    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                      <tbody>
+                        <tr>
+                          <td><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            </table></td>
+                        </tr>
+                      <input type="hidden" name="nbr_domaineapp" id="nbr_domaineapp" value="0">
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="5"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_5')" ><strong id="tabDomaineApp_5">Habillement homme</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="6"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_6')" ><strong id="tabDomaineApp_6">Habillement femme</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="7"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_7')" ><strong id="tabDomaineApp_7">Habillement enfant</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="8"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_8')" ><strong id="tabDomaineApp_8">Lingerie</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="9"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_9')" ><strong id="tabDomaineApp_9">Chaussant</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="10"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_10')" ><strong id="tabDomaineApp_10">Vêtements fonctionnels</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="11"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_11')" ><strong id="tabDomaineApp_11">Protection individuelle</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="12"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_12')" ><strong id="tabDomaineApp_12">Aménagement de la maison</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="13"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_13')" ><strong id="tabDomaineApp_13">Sports et loisirs</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="14"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_14')" ><strong id="tabDomaineApp_14">Santé, hygiène</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="15"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_15')" ><strong id="tabDomaineApp_15">Transports</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="16"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_16')" ><strong id="tabDomaineApp_16">Industrie</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="17"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_17')" ><strong id="tabDomaineApp_17">Agriculture, pêche</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="18"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_18')" ><strong id="tabDomaineApp_18">Emballage</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="19"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_19')" ><strong id="tabDomaineApp_19">Construction, infrastructures</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="20"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_20')" ><strong id="tabDomaineApp_20">Environnement</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="21"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_21')" ><strong id="tabDomaineApp_21">Autres</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="tabDomaineApp[]" id="tabDomaineApp[]" class="validate[minCheckbox[1]]" value="22"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_domaineapp_22')" ><strong id="tabDomaineApp_22">Mode</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                          </table>
+                  </div>
+                </div></div>
+            </tr>
+        </table>
+      </div>
+      <div class="box_contact box_contact_input">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr>
+              <td height="24" colspan="2" align="left" valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tbody>
+                            <tr>
+                              <td class="text"><div class="label_selectswitch" id="text_type" onclick="switchMenuSansIcone('div_type_');">
+                                  <label class="lablel_contact lablel_contactradio">Sélectionnez des types</label>
+                                </div></td>
+                              <td width="10" class="text"><a href="#?" onclick="switchMenuSansIcone('div_type_');"><img src="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/img/select_right.gif"  alt="" name="down" id="down"/></a></td>
+                            </tr>
+                          </tbody>
+                        </table></td>
+                    </tr>
+                  </tbody>
+                </table>
+               <div class="min_selectright"> <div id="div_type_" style="display: none; ">
+                  <div id="div_type" style="display:block;  background-color:#FFFFFF; border:#cccccc 1px solid; padding:10px;">
+                    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                      <tbody>
+                        <tr>
+                          <td><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            </table></td>
+                        </tr>
+                      <input type="hidden" name="nbr_type" id="nbr_type" value="0">
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="4"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_4')" ><strong id="type_4">DGTH - Balance commerciale T&H Tunisie</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="5"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_5')" ><strong id="type_5">DGTH - Focus mensuel T&H</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="6"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_6')" ><strong id="type_6">La lettre économique du Cettex</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="7"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_7')" ><strong id="type_7">INS - Evolution de l'emploi du secteur T&H</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="8"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_8')" ><strong id="type_8">INS - Evolution du CA du secteur T&H</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="9"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_9')" ><strong id="type_9">Analyses marchés du Cepex</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="10"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_10')" ><strong id="type_10">Newsletter mfcpole</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="11"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_11')" ><strong id="type_11">Etudes sectorielles</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="12"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_12')" ><strong id="type_12">Etudes de marchés, études prospectives</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="13"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_13')" ><strong id="type_13">Notes et rapports techniques</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="14"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_14')" ><strong id="type_14">Thèses, publications scientfiques </strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="15"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_15')" ><strong id="type_15">Brevets</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="type[]" id="type[]" class="validate[minCheckbox[1]]" value="16"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_theme_16')" ><strong id="type_16">Autres</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                          </table>
+                  </div>
+                </div></div>
+            </tr>
+        </table>
+      </div>
+      <div class="box_contact box_contact_input">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr>
+              <td height="24" colspan="2" align="left" valign="top"><table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#FFFFFF"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tbody>
+                            <tr>
+                              <td class="text"><div class="label_selectswitch" id="text_langue" onclick="switchMenuSansIcone('div_langue_');">
+                                 Sélectionnez des langues
+                                </div></td>
+                              <td width="10" class="text"><a href="#?" onclick="switchMenuSansIcone('div_langue_');"><img src="http://www.tunisiatextile.com.tn/resources/static/fr/jqtransformplugin/img/select_right.gif"  alt="" name="down" id="down"/></a></td>
+                            </tr>
+                          </tbody>
+                        </table></td>
+                    </tr>
+                  </tbody>
+                </table>
+            <div class="min_selectright">    <div id="div_langue_" style="display: none; ">
+                  <div id="div_langue" style="display:block;  background-color:#FFFFFF; border:#cccccc 1px solid; padding:10px;">
+                    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                      <tbody>
+                        <tr>
+                          <td><table width="100%" border="0" cellpadding="0" cellspacing="0">
+                            </table></td>
+                        </tr>
+                      <input type="hidden" name="nbr_langue" id="nbr_langue" value="0">
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="langue[]" id="langue[]" class="validate[minCheckbox[1]]" value="1"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_langue_1')" ><strong id="langue_1">Français</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="langue[]" id="langue[]" class="validate[minCheckbox[1]]" value="3"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_langue_3')" ><strong id="langue_3">Arabe</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                            <tr>
+                        <td  class="paddingTd"><table cellpadding="0" cellspacing="0" width="100%" bgcolor="#F4F4F4">
+                            <tbody>
+                              <tr>
+                                <td valign="top" width="8">&nbsp;</td>
+                                <td width="5"></td>
+                                <td ><input type="checkbox"  name="langue[]" id="langue[]" class="validate[minCheckbox[1]]" value="4"  />
+                                  <a href="#?" class="linkselect" onclick="javascript:switchMenuSansIcone('div_liste_langue_4')" ><strong id="langue_4">Anglais</strong> </a></td>
+                              </tr>
+                            </tbody>
+                          </table></td>
+                      </tr>
+                                          </table>
+                  </div>
+                </div></div>
+            </tr>
+        </table>
+      </div>
+      <div class="box_contact box_contact_input">
+        <label class="lablel_contact lablel_contactradio">Couverture géographique</label>
+        <div class="div_eleminput div_eleminputradio">
+          <div class="ele_radio bord_right">
+            <input name="couverture[]" type="checkbox"  value="0">
+            <label id="couverture_0">Nationale</label>
+          </div>
+          <div class="ele_radio">
+            <input name="couverture[]" type="checkbox"  value="1">
+            <label id="couverture_1">Internationale</label>
+          </div>
+        </div>
+      </div>
+      <div class="boxbtnright">
+        <input name="" type="submit" value="Recherche" class="rechercher_right">
+      </div>
+    </div>
+  </div>
+</form>
+
+<div id="basic-modal-content">
+  <div class="div_popup">
+      <div class="entet_appelOffre"> 
+          <p class="t_appeloffre2"><strong>Possibilités offertes par le moteur dans la recherche par mots clés :</strong></p>
+      </div>
+      <ul class="liste_help">
+        <li><span>+</span> signifies AND operation</li>
+        <li><span>|</span> signifies OR operation</li>
+        <li><span>-</span> negates a single token</li>
+        <li><span>"</span> wraps a number of tokens to signify a phrase for searching</li>
+        <li><span>*</span> at the end of a term signifies a prefix query</li>
+        <li><span>( and )</span> signify precedence</li>
+        <li><span>~N</span> after a word signifies edit distance (fuzziness)</li>
+        <li><span>~N</span> after a phrase signifies slop amount </li>
+      </ul>        
+  </div>
+</div>
+
+<script type="text/javascript">
+
+
+function submitSearchModule(frm){
+	var data = $('#form_modul').serializeArray();
+	$(".middleSideIndexPadding").html('<h1 class="titreActualite">Résultat de recherche</h1><div id="resRecherche"><p>Chargement ...</p></div>');
+	$.ajax({
+	  url: 'http://www.tunisiatextile.com.tn/fr/pub/infotheque/elasticsearch/filter',
+	  type:'POST',
+	  data : data,
+	  success: function(res) {
+		  
+		$("#resRecherche").html(res);
+			$('.basic').click(function (e) {
+			$('#basic-modal-content-alert').modal();
+			return false;
+		});
+
+	  }
+	});
+	return false;	
+	
+	
+}
+</script> 
+<script type="text/javascript"> 
+jQuery(document).ready(function(){
+   		jQuery( "#DP,#DR" ).datepicker({
+			changeMonth: true,
+			changeYear: true,
+			dateFormat: 'yy-mm-dd',
+			defaultDate: "+1w",
+			minDate : null,
+			maxDate : null,
+			numberOfMonths: 1,
+			buttonImage: 'static/fr/image/gif/icon_agenda.gif' // URL for trigger button image
+		});		
+   });
+</script> 
+<script type="text/javascript">
+function switchMenuSansIcone(obj){
+		var el = document.getElementById(obj);
+		//var icone = document.getElementById(icone);
+		if(el.style.display != "block"){
+			el.style.display = "block";	
+			//icone.src 		 = "collapse.gif";	
+		}else{
+			el.style.display = "none";
+			//icone.src 		 = "expand.gif";	
+		}
+	}
+function switchMenu(obj,icone){
+		var el = document.getElementById(obj);
+		var icone = document.getElementById(icone);
+		if(el.style.display != "block"){
+			el.style.display = "block";	
+			icone.src 		 = "http://www.tunisiatextile.com.tn/resources/static/image/gif/collapse.gif";	
+		}else{
+			el.style.display = "none";
+			icone.src 		 = "http://www.tunisiatextile.com.tn/resources/static/image/gif/expand.gif";	
+		}
+	}
+</script>    <div class="separateurBloc"></div>
+          <div class="paddingElemRight">
+                        <a href="https://www.facebook.com/TextileShowroomSourcingTunisia/" target="_blank">
+            <img src="http://www.tunisiatextile.com.tn/upld/1586858294.jpg"
+                 alt="Bannière droite showroom"/>
+        </a>
+                  </div>
+      <div class="separateurBloc"></div>
+          <div class="paddingElemRight">
+        <h2 class="titleBlocWrapper-ty3"><span class="picto3"><strong>Nous suivre</strong></span></h2>
+        <div class="divSocialNetwork">
+	<!-- Go to www.addthis.com/dashboard to customize your tools -->
+	<div class="addthis_inline_follow_toolbox"></div>
+</div>  </div>
+                      <div class="paddingElemRight">
+              <!-- Page facebook like -->
+              <div class="fb-page" data-href="https://www.facebook.com/tunisiatextile/" data-tabs="" data-width="250" data-height="300" data-small-header="false" data-adapt-container-width="false" data-hide-cover="false" data-show-facepile="false"><blockquote cite="https://www.facebook.com/tunisiatextile/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/tunisiatextile/">Tunisia Textile</a></blockquote></div>
+              <!-- Fin page facebook like -->
+
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrapperFooter">
+  <div class="bottomPage">
+    <div class="bottomPageContent">
+      <div class="bottomPageContentPadd">
+          <div class="contribAdherent">
+	    <div class="divContib">
+        <h2 class="titleContributeurrs">Contributeurs</h2>
+        <div id="owlContrib">
+                            <div class="item">
+                                            <a target="_blank" href="http://WWW.atctex.org">                         <img src="http://www.tunisiatextile.com.tn/upld/1541087974.png" width="86" height="86"
+                             alt="ATCTEX"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.ismmm.rnu.tn/">                         <img src="http://www.tunisiatextile.com.tn/upld/1621335817.jpg" width="86" height="86"
+                             alt="ISMM"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.fsm.rnu.tn/fra/pages/79/ur13es63 ">                         <img src="http://www.tunisiatextile.com.tn/upld/1622190412.jpg" width="86" height="86"
+                             alt="URCAE"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.leste-enim.com">                         <img src="http://www.tunisiatextile.com.tn/upld/1622191115.jpg" width="86" height="86"
+                             alt="LESTE"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.fsm.rnu.tn/">                         <img src="http://www.tunisiatextile.com.tn/upld/1622191719.jpg" width="86" height="86"
+                             alt="FSM"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.enim.rnu.tn/">                         <img src="http://www.tunisiatextile.com.tn/upld/1622191998.jpg" width="86" height="86"
+                             alt="ENIM"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.isetkh.rnu.tn/fra/pages/343/LGTex">                         <img src="http://www.tunisiatextile.com.tn/upld/1622192357.jpg" width="86" height="86"
+                             alt="LGTEX"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.isetkh.rnu.tn/">                         <img src="http://www.tunisiatextile.com.tn/upld/1622193785.jpg" width="86" height="86"
+                             alt="ISET"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="" href="http://www.tunisieindustrie.nat.tn/fr/home.asp ">                         <img src="http://www.tunisiatextile.com.tn/upld/1622194377.jpg" width="86" height="86"
+                             alt="APII"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.anpr.tn/ ">                         <img src="http://www.tunisiatextile.com.tn/upld/1622194780.jpg" width="86" height="86"
+                             alt="ANPR "/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.um.rnu.tn/fr/ ">                         <img src="http://www.tunisiatextile.com.tn/upld/1622195326.jpg" width="86" height="86"
+                             alt="UM"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="https://www.facebook.com/pages/category/Business-Service/Cluster-de-Textile-Technique-du-Sahel-2TS-1047609265323624/">                         <img src="http://www.tunisiatextile.com.tn/upld/1622195936.jpg" width="86" height="86"
+                             alt="2TS"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                            <a target="_blank" href="http://www.isbm.rnu.tn/ ">                         <img src="http://www.tunisiatextile.com.tn/upld/1622204751.jpg" width="86" height="86"
+                             alt="ISBM"/>
+                        </a>                                    </div>
+                            <div class="item">
+                                                                    <img src="http://www.tunisiatextile.com.tn/upld/1622205188.jpg" width="86" height="86"
+                             alt="ISIM"/>
+                                                            </div>
+                            <div class="item">
+                                            <a target="_blank" href=" https://www.facebook.com/urmptex">                         <img src="http://www.tunisiatextile.com.tn/upld/1622552182.jpg" width="86" height="86"
+                             alt="MPTEX"/>
+                        </a>                                    </div>
+                    </div>
+    </div>
+      <div class="divAdherent">
+    <div class="titleAdherent">Adherent<h2 class="devinezAdherent">Devenez Adhérant </h2><span class="arrowAdherent"></span></div>
+    <div id="owlAdherent">
+
+
+            <div class="item">
+                                	                    	<img src="http://www.tunisiatextile.com.tn/upld/1413201196.jpg"  width="86" height="86"  alt="C3T" />
+                                                </div>
+		
+            <div class="item">
+                                	<a target="_blank" href="https://www.facebook.com/Cluster-de-Textile-Technique-du-Sahel-2TS-1047609265323624/">                     	<img src="http://www.tunisiatextile.com.tn/upld/1514557186.gif"  width="86" height="86"  alt="2ts" />
+                    </a>                            </div>
+		    </div>
+  </div>
+
+ </div>          <div class="footerMenu">
+	 <div class="footerMenuDiv">
+		 		     
+     </div>
+    <div class="copyRight">copyright (©) 2020 Pôle de Compétitivité Monastir El Fejja (mfcpole)</div>
+</div>      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footerContent">
+    <div class="developperPar">Développé par <a href="http://www.medianet.com.tn" target="_blank"> www.medianet.com.tn</a></div>
+    <!--<div><span class="leftBottomFooter">Ce projet est financé par
+      l'Union Européenne</span></div>-->
+    <div><span class="leftBottomFooter">Ce projet est financé par
+      l'Union Européenne</span></div>
+  </div>
+</footer><div id="fb-root"></div>
+<script>(function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/fr_FR/sdk.js#xfbml=1&version=v2.12&appId=1266981710014234&autoLogAppEvents=1';
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));</script>
+</body>
+</html>

@@ -35,6 +35,31 @@ Cahier des charges reçu le 16/12/2026 (journal du projet). Ce document décrit 
 ### Classification
 Dictionnaire du cahier des charges (français et arabe, préfixes arabes collés tolérés) + domaines transversaux. Nominations, concours et promotions sont écartés. Niveaux : élevée (terme textile et score ≥ 0,6), moyenne (≥ 0,35), faible (≥ 0,15). Dans le corps, un domaine transversal ne compte qu'avec un terme textile (la page contient d'autres textes).
 
+
+## 3 bis. Connecteurs institutionnels (phase 5, 16/12/2026)
+Code : `supabase/functions/regwatch/` — `wordpress.ts` (FTTH, MFCPOLE), `apii.ts`, `tunisiatextile.ts`, chaîne commune `pubs.ts`.
+
+| Source | Méthode | Nouveauté détectée par | Créneaux UTC | 1re collecte (réelle) |
+|---|---|---|---|---|
+| FTTH | API REST WordPress, `modified_after` (requête conditionnelle) | identifiant d'article + empreinte du contenu | 7, 12, 17 | 57 publications, 1 PDF repéré |
+| MFCPOLE | idem | idem | 9, 16 | 17 publications, 2 PDF archivés |
+| APII | 8 rubriques ASP (actualités, conjoncture, Courrier de l'industrie, notes et monographies sectorielles, études, publications, incitations) | encadré (empreinte du titre) ou nouveau lien PDF ; liens de menu communs ignorés | 8, 13, 18 | 47 publications, 44 PDF repérés |
+| Tunisia Textile | listes HTML (actualités, infothèque, agenda, appels d'offres) | identifiant de la page | 10, 15 | 12 publications (les plus récentes datent de 12/2024) |
+
+Règles communes :
+- **Première collecte** = historique : enregistré et classé, sans alerte ; seuls les PDF des publications datées de moins de 120 jours sont téléchargés (APII n'affiche pas de dates : son historique n'est pas téléchargé).
+- **Modification** d'une publication connue (empreinte titre + contenu) : mise à jour, ancienne version gardée dans `metadata.history` (10 dernières).
+- **PDF** : contrôle d'intégrité (%PDF), taille ≤ 8 Mo, doublon par SHA-256, extraction limitée à 20 pages (8 au-delà de 3 Mo) pour la limite mémoire de l'Edge Function ; texte vide → `ocr_requis`.
+- **Pertinence** : sources sectorielles (FTTH, MFCPOLE, Tunisia Textile) +0,25 ; « élevée » seulement si l'intitulé porte une opportunité (appel à candidatures, appel d'offres, date limite…) ou un sujet réglementaire/financier. Niveau d'alerte = le plus prudent entre mots-clés et IA.
+- **Budget de temps** : 115 s par invocation ; une source non traitée faute de temps est reportée au passage suivant.
+- **Pannes** : une page inaccessible est journalisée comme erreur ; aucune page lisible ou structure introuvable = échec (`reg_scraping_logs.status = echec`, compteur d'échecs), jamais « aucune nouveauté ».
+
+Tests réels (16/12/2026) :
+- Détection d'une nouvelle publication simulée en retirant une fiche connue : MFCPOLE GreenTex (PDF archivé, analyse IA, alerte « moyenne »), APII appel d'offres 06-2026 (PDF archivé, pertinence faible, pas d'alerte), Tunisia Textile n° 313 (page de détail lue).
+- Second passage : 0 création sur les quatre sources (FTTH 5 s, MFCPOLE 4 s, APII 30 s, Tunisia Textile 7 s).
+- Panne simulée (URL FTTH erronée) : échec journalisé (HTTP 404), compteur à 1, puis remis à 0 au passage réussi suivant.
+- Incident corrigé : APII a d'abord dépassé la mémoire de l'Edge Function (PDF de 5 Mo et plus) ; 4 PDF (~20 Mo) de cette tentative restent dans le bucket, à traiter avec la politique de rétention.
+
 ## 4. Résultats des tests réels (16/12/2026)
 
 - JORT n° 119 du 15/12/2026 : détecté, PDF de l'édition archivé (1 142 205 octets, SHA-256 enregistré), 77 textes enregistrés avec leurs intitulés français **et** arabes, 5 textes potentiellement pertinents téléchargés, pages exactes 3018, 3029, 3056 retrouvées, 72 textes sans intérêt (nominations, concours…).

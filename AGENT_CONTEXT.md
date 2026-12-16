@@ -24,3 +24,5 @@ Phases 0 et 1 terminées ; Phase 2 lot A (veille) livré et déployé. Phase 3 (
 
 ## Veille réglementaire (16/12/2026)
 Voir docs/REGULATORY_WATCH.md. Edge Function `regwatch` (index.ts, lib.ts, schedule.ts, fixtures réelles), cron `crt-regwatch-hourly`, tables `reg_*`, bucket privé `regulatory`. IORT : site WebDev, ne pas ouvrir de seconde session pendant les téléchargements.
+
+- 16/12/2026 v0.7.0 : les 5 sources de veille réglementaire sont actives (regwatch : iort.ts, wordpress.ts, apii.ts, tunisiatextile.ts, pubs.ts, shared.ts). Prochaine tâche : interface veille réglementaire puis notifications.

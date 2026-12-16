@@ -28,3 +28,7 @@ Phases 2 à 9 (voir `docs/ROADMAP.md`).
 - Clé de déploiement : écriture git uniquement, pas d'accès aux secrets GitHub Actions.
 
 - 16/12/2026 : veille réglementaire — audit des 5 sources, migration 0006, connecteur IORT opérationnel et testé (JORT n° 119), v0.6.0.
+
+
+## 16/12/2026 — v0.7.0 : connecteurs institutionnels
+FTTH, MFCPOLE, APII et Tunisia Textile testés sur les sites réels puis activés (voir docs/REGULATORY_WATCH.md §3 bis). Tests moteur 46/46.

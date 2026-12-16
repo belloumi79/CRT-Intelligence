@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 16/12/2026
+- Veille réglementaire, phase 5 : connecteurs FTTH et MFCPOLE (API WordPress), APII (8 rubriques), Tunisia Textile ; chaîne commune des publications (doublons, modifications, PDF, classification, IA, alertes).
+- Planification échelonnée des cinq sources ; budget de temps par invocation.
+- Tests moteur : 46.
+
 ## [0.6.0] — 16/12/2026
 ### Ajouté
 - Veille réglementaire : audit des 5 sources (docs/REGULATORY_WATCH.md), migration 0006 (reg_sources, reg_documents, reg_articles, reg_analyses, reg_alerts, reg_scraping_logs, bucket privé `regulatory`).

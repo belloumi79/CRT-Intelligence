@@ -31,11 +31,16 @@ export function mixedDecode(b: Uint8Array): string {
   return out
 }
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', deg: '°', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç', ecirc: 'ê', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»' }
+const ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', deg: '°', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»',
+  ldquo: '“', rdquo: '”', hellip: '…', ndash: '–', mdash: '—', euro: '€', oelig: 'œ', OElig: 'Œ', middot: '·', bull: '•',
+  eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', agrave: 'à', acirc: 'â', ccedil: 'ç', icirc: 'î', iuml: 'ï',
+  ocirc: 'ô', ouml: 'ö', ugrave: 'ù', ucirc: 'û', uuml: 'ü', Eacute: 'É', Egrave: 'È', Ecirc: 'Ê', Agrave: 'À', Acirc: 'Â', Ccedil: 'Ç', Ocirc: 'Ô',
+}
 export function decodeEntities(s: string): string {
   return s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === '#') return String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10))
-    return ENTITIES[e.toLowerCase()] ?? m
+    return ENTITIES[e] ?? ENTITIES[e.toLowerCase()] ?? m
   })
 }
 /** Caractères de contrôle C1 issus d'un double encodage Windows-1252 (ex. U+0092 → ’). */
@@ -132,6 +137,7 @@ export const DOMAIN_TERMS: Record<string, string[]> = {
   normes_qualite: ['norme', 'normes', 'normalisation', 'conformite', 'certification', 'controle technique', 'innorpi', 'metrologie', 'étiquetage', 'etiquetage', 'المواصفات'],
   financement: ['financement', 'subvention', 'subventions', 'fonds', 'credit', 'garantie', 'mise a niveau', 'التمويل'],
   accords_commerciaux: ['accord', 'accords commerciaux', 'libre echange', 'zleca', 'agadir', 'union europeenne', 'اتفاقية'],
+  opportunites: ['appel a projets', 'appel a candidatures', 'appel a manifestation d interet', 'appel d offres', 'invitation to tender', 'call for', 'date limite', 'inscription', 'candidature', 'programme d accompagnement', 'prix', 'concours de l innovation'],
   industrie: ['industrie', 'industriel', 'industriels', 'industrielle', 'entreprises industrielles', 'الصناعة'],
 }
 // Textes sans intérêt économique pour les entreprises (nominations, concours internes…)
@@ -149,7 +155,7 @@ export function subjectOf(title: string): string {
   return m && m.index !== undefined ? title.slice(m.index + m[0].length) : title
 }
 
-export function classify(title: string, body = '', section = ''): Classification {
+export function classify(title: string, body = '', section = '', opts: { sector?: boolean } = {}): Classification {
   const t = norm(subjectOf(title)), b = norm(body.slice(0, 20000)), s = norm(section)
   // Arabe : préfixes collés (و، ب، ل، ال) tolérés en cherchant la racine sans l'article
   const arCore = (k: string) => norm(k).trim().split(' ').map((w) => w.replace(/^ال/, '')).join(' ')
@@ -166,9 +172,19 @@ export function classify(title: string, body = '', section = ''): Classification
     if (ht.length || (hb.length && subsectors.length)) { domains.push(dom); [...ht, ...hb].forEach((k) => keywords.add(k)); score += ht.length ? 0.2 : 0.05 }
   }
   if (/industrie|commerce|finances|affaires sociales|environnement|economie|emploi|energie|الصناعة|المالية|التجارة/.test(s)) score += 0.05
+  // Source sectorielle (FTTH, MFCPOLE, Tunisia Textile) : toute publication concerne la filière
+  if (opts.sector) { score += 0.25; if (!subsectors.length) subsectors.push('textile') }
   if (NOISE.some((n) => t.includes(norm(n)))) score = Math.min(score, 0.1)
   score = Math.min(1, Math.round(score * 1000) / 1000)
-  const level = subsectors.length && score >= 0.6 ? 'elevee' : score >= 0.35 ? 'moyenne' : score >= 0.15 ? 'faible' : 'aucune'
+  let level: Classification['level'] = subsectors.length && score >= 0.6 ? 'elevee' : score >= 0.35 ? 'moyenne' : score >= 0.15 ? 'faible' : 'aucune'
+  // Source sectorielle : « élevée » réservée aux opportunités et aux sujets réglementaires ou financiers
+  const ACTION = ['opportunites', 'fiscalite', 'douanes', 'export_import', 'financement', 'investissement', 'normes_qualite', 'environnement', 'emploi_salaires', 'securite_sociale', 'sante_securite']
+  if (opts.sector && level === 'elevee') {
+    // l'opportunité ou le sujet réglementaire doit figurer dans l'intitulé, pas seulement dans le corps
+    const nt = norm(title)
+    const inTitle = ACTION.some((d) => (DOMAIN_TERMS[d] ?? []).some((k) => nt.includes(norm(k))))
+    if (!inTitle) level = 'moyenne'
+  }
   return { score, level, keywords: [...keywords], domains, subsectors }
 }
 
@@ -183,6 +199,14 @@ export const ANALYSIS_PROMPT =
   '"direct_textile": true|false, "relevance": "elevee|moyenne|faible|aucune", "subsectors": ["..."], "domains": ["..."], ' +
   '"affected_companies": "...", "obligations": [{"text": "...", "article": "Art. n"}], "deadlines": [{"date": "AAAA-MM-JJ", "event": "...", "article": "Art. n"}], ' +
   '"impact": "impact potentiel pour les entreprises textiles (hypothèse)", "to_validate": ["points nécessitant une validation juridique"]}'
+
+export const PUBLICATION_PROMPT =
+  'Tu es chargé de veille au Centre technique du textile (CETTEX, Tunisie). On te donne une publication d\'un organisme tunisien (agence, fédération, pôle de compétitivité). ' +
+  'Règles absolues : ne jamais inventer de date, de montant, de condition ou d\'avantage ; citer uniquement ce qui est écrit ; laisser vide ce qui n\'est pas dans le texte. ' +
+  'Réponds uniquement en JSON : {"official_excerpt": "phrase(s) clés recopiées mot pour mot", "summary": "résumé factuel en français (3 phrases max)", ' +
+  '"direct_textile": true|false, "relevance": "elevee|moyenne|faible|aucune", "subsectors": ["..."], "domains": ["..."], ' +
+  '"affected_companies": "entreprises visées", "obligations": [{"text": "conditions ou démarches demandées"}], "deadlines": [{"date": "AAAA-MM-JJ", "event": "date limite ou date de l\'événement"}], ' +
+  '"impact": "intérêt potentiel pour les entreprises textiles (hypothèse)", "to_validate": ["points à vérifier"]}'
 
 export interface Analysis {
   official_excerpt: string; summary: string; direct_textile: boolean; relevance: 'elevee' | 'moyenne' | 'faible' | 'aucune'
@@ -222,4 +246,63 @@ export function parseAnalysis(raw: string | null | undefined, source: string): A
 export async function sha256Hex(data: Uint8Array): Promise<string> {
   const h = await crypto.subtle.digest('SHA-256', data)
   return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('')
+}
+
+// ---------------------------------------------------------------------
+// Pages institutionnelles : liens, APII, Tunisia Textile
+// ---------------------------------------------------------------------
+export function absUrl(href: string, base: string): string | null {
+  try { return new URL(href.trim(), base).toString() } catch { return null }
+}
+
+export interface Link { url: string; title: string }
+/** Liens d'un fragment HTML ; pour un même lien, l'intitulé le plus long est conservé. */
+export function extractLinks(html: string, base: string, filter: (u: string) => boolean = () => true): Link[] {
+  const map = new Map<string, string>()
+  for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*"([^"#]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const u = absUrl(m[1], base); if (!u || !filter(u)) continue
+    const t = stripTags(m[2]); if ((map.get(u) ?? '').length < t.length || !map.has(u)) map.set(u, t)
+  }
+  return [...map].map(([url, title]) => ({ url, title }))
+}
+export const isPdfUrl = (u: string) => /\.pdf($|\?)/i.test(u)
+
+export interface ApiiNews { title: string; text: string; links: Link[] }
+/** Page APII : encadrés d'actualité (titre h5) et documents PDF. */
+export function parseApiiPage(html: string, base: string): { news: ApiiNews[]; pdfs: Link[] } {
+  const news: ApiiNews[] = []
+  // Encadrés <table class="box…"> (balises de fermeture parfois mal formées : on découpe sur l'ouverture)
+  for (const chunk0 of html.split(/<table class="box\w*">/i).slice(1)) {
+    const chunk = chunk0.slice(0, 6000).split(/<\/tabe?l?e?>\s*(?=<table|<\/td|<div|$)/i)[0]
+    const h = chunk.match(/<h5>([\s\S]*?)<\/h5>/i); if (!h) continue
+    const title = stripTags(h[1]); if (!title) continue
+    news.push({ title, text: stripTags(chunk.replace(h[0], '')).slice(0, 5000), links: extractLinks(chunk, base) })
+  }
+  const pdfs = extractLinks(html, base, isPdfUrl).filter((l) => l.title)
+  return { news, pdfs }
+}
+
+/** Liens présents sur toutes les pages (menus, colonnes) : à ignorer. */
+export function commonUrls(pages: Link[][], min = 3): Set<string> {
+  const count = new Map<string, number>()
+  for (const p of pages) for (const u of new Set(p.map((l) => l.url))) count.set(u, (count.get(u) ?? 0) + 1)
+  return new Set([...count].filter(([, n]) => n >= Math.min(min, pages.length)).map(([u]) => u))
+}
+
+export interface TtItem { url: string; title: string; excerpt: string; date: string | null; id: string }
+/** Liste Tunisia Textile (actualités, infothèque, agenda, appels d'offres). */
+export function parseTtList(html: string): TtItem[] {
+  const out: TtItem[] = []
+  for (const block of html.split(/class="elemActIndex"/).slice(1)) {
+    const a = block.match(/<a href="([^"]+\/view\/[^"]+\/(\d+))"\s*class="linkAct">([\s\S]*?)<\/a>/i); if (!a) continue
+    const ex = block.match(/class="textAct">([\s\S]*?)<span[^>]*class="textActdate"/i) ?? block.match(/class="textAct">([\s\S]*?)<\/div>/i)
+    const d = block.match(/textActdate">\s*\[\s*(\d{2})-(\d{2})-(\d{4})\s*\]/)
+    out.push({ url: a[1], id: a[2], title: stripTags(a[3]), excerpt: ex ? stripTags(ex[1]).replace(/\s*\.\.\.\s*$/, '') : '', date: d ? `${d[3]}-${d[2]}-${d[1]}` : null })
+  }
+  return out
+}
+/** Description complète d'une page de détail Tunisia Textile (balise og:description). */
+export function ttDescription(html: string): string {
+  const m = html.match(/<meta property="og:description" content="([\s\S]*?)"\s*\/?>/i)
+  return m ? stripTags(m[1]) : ''
 }

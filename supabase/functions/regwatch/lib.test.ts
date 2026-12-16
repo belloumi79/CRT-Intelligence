@@ -98,3 +98,58 @@ describe('planification', () => {
     expect(dueNow({ ...s, last_success_at: '2026-12-15T17:05:00Z', last_checked_at: '2026-12-16T17:30:00Z' }, now)).toBe(true)
   })
 })
+
+import { commonUrls, extractLinks, parseApiiPage, parseTtList, ttDescription, decodeEntities } from './lib'
+
+describe('APII : pages réelles (16/12/2026)', () => {
+  const news = parseApiiPage(mixedDecode(readFileSync(fx('apii_allnews.html'))), 'https://www.tunisieindustrie.nat.tn/fr/allnews.asp')
+  const courrier = parseApiiPage(mixedDecode(readFileSync(fx('apii_courrier.html'))), 'https://www.tunisieindustrie.nat.tn/fr/doc.asp?mcat=3&mrub=187')
+  it('encadrés d’actualité avec titre et texte', () => {
+    expect(news.news.length).toBeGreaterThanOrEqual(5)
+    const sapri = news.news.find((n) => n.title.includes('SAPRI 2026'))!
+    expect(sapri.text).toContain('Date limite de candidature : 08 novembre 2026')
+  })
+  it('PDF du Courrier de l’industrie en URL absolue, menus communs écartés', () => {
+    const c = courrier.pdfs.find((l) => l.url.endsWith('/download/ci/ci-141.pdf'))!
+    expect(c.url).toBe('https://www.tunisieindustrie.nat.tn/fr/download/ci/ci-141.pdf')
+    expect(c.title).toContain('Transformation digitale')
+    const common = commonUrls([news.pdfs, courrier.pdfs], 2)
+    expect(common.has('https://www.tunisieindustrie.nat.tn/fr/download/cfga/LOI71-2016_fr.pdf')).toBe(true)
+    expect(common.has(c.url)).toBe(false)
+  })
+})
+
+describe('Tunisia Textile : listes réelles', () => {
+  const act = parseTtList(readFileSync(fx('tt_actualites.html'), 'utf8'))
+  it('titre, lien, date, extrait', () => {
+    expect(act.length).toBeGreaterThanOrEqual(5)
+    expect(act[0]).toMatchObject({ id: '313', date: '2024-12-05', title: 'Au-delà de l’habillement : l’essor des textiles connectés' })
+    expect(act[0].excerpt).toContain('textiles électroniques')
+  })
+  it('infothèque et description complète', () => {
+    expect(parseTtList(readFileSync(fx('tt_infotheque.html'), 'utf8'))[0].date).toBe('2024-12-16')
+    expect(ttDescription(readFileSync(fx('tt_detail.html'), 'utf8'))).toContain('Loomia Electronic Layer')
+  })
+})
+
+describe('WordPress (FTTH, MFCPOLE) : réponses réelles de l’API', () => {
+  it('liens PDF du contenu et entités', () => {
+    const posts = JSON.parse(readFileSync(fx('mfc_posts.json'), 'utf8')) as { link: string; content: { rendered: string }; title: { rendered: string } }[]
+    expect(posts[0].title.rendered).toContain('GREENTEX')
+    const pdfs = posts.flatMap((p) => extractLinks(p.content.rendered, p.link, (u) => /\.pdf$/i.test(u)))
+    expect(pdfs.every((l) => l.url.startsWith('https://'))).toBe(true)
+    expect(decodeEntities('Smart &#038; Sustainable &#8211; l&rsquo;industrie')).toBe('Smart & Sustainable – l’industrie')
+  })
+  it('source sectorielle : pertinence au moins moyenne pour un appel à projets', () => {
+    expect(classify('Appel à candidatures : programme d’accompagnement export', 'subventions pour les entreprises', '', { sector: true }).level).not.toBe('aucune')
+  })
+})
+
+describe('sources sectorielles : niveau élevé réservé aux opportunités', () => {
+  it('actualité générale : moyenne', () => {
+    expect(classify('Innovation textile : le Hackathon dévoile ses réalisations', '', '', { sector: true }).level).toBe('moyenne')
+  })
+  it('appel à candidatures textile : élevée', () => {
+    expect(classify('Textile : appel à candidatures pour les entreprises', 'Date limite : 30 janvier 2027', '', { sector: true }).level).toBe('elevee')
+  })
+})

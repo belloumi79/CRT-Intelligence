@@ -23,4 +23,7 @@
 | TD-20 | 16/12/2026 | Veille réglementaire dans une Edge Function Deno (et non Python/GitHub Actions) ; OCR reporté sur GitHub Actions | Même socle que le moteur de veille, aucun secret à placer sur GitHub pour l'instant ; PDF du JORT avec couche texte |
 | TD-21 | 16/12/2026 | Archives réglementaires privées (équipe CRT), lien public vers la source officielle | Droits de reproduction de l'IORT (« tous droits réservés ») |
 | TD-22 | 16/12/2026 | L'alerte suit le niveau de l'analyse IA lorsqu'elle existe | Réduit les fausses alertes des mots-clés transversaux |
+| TD-23 | 16/12/2026 | Première collecte d'une source = historique sans alerte ni téléchargement massif | Évite d'inonder l'équipe et le stockage gratuit |
+| TD-24 | 16/12/2026 | Sources sectorielles : « élevée » réservée aux opportunités ou sujets réglementaires dans l'intitulé ; alerte au niveau le plus prudent (mots-clés, IA) | Une fédération textile publie surtout des actualités pertinentes mais non urgentes |
+| TD-25 | 16/12/2026 | PDF ≤ 8 Mo et 20 pages extraites dans l'Edge Function ; au-delà, OCR/extraction hors Edge (GitHub Actions) | Limite mémoire constatée sur APII |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |
