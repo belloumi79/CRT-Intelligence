@@ -21,3 +21,6 @@ React/TS/Vite/Tailwind (Pages) → Supabase (Postgres+RLS+Auth+Storage+pgvector)
 
 ## État général (16/12/2026)
 Phases 0 et 1 terminées ; Phase 2 lot A (veille) livré et déployé. Phase 3 (moteur de veille, Edge Function + pg_cron) livrée. Voir docs/WATCH_ENGINE.md.
+
+## Veille réglementaire (16/12/2026)
+Voir docs/REGULATORY_WATCH.md. Edge Function `regwatch` (index.ts, lib.ts, schedule.ts, fixtures réelles), cron `crt-regwatch-hourly`, tables `reg_*`, bucket privé `regulatory`. IORT : site WebDev, ne pas ouvrir de seconde session pendant les téléchargements.

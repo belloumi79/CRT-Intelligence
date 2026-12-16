@@ -26,3 +26,5 @@ Phases 2 à 9 (voir `docs/ROADMAP.md`).
 - SMTP Supabase par défaut insuffisant pour des inscriptions publiques.
 - Bundle découpé par routes (lazy loading).
 - Clé de déploiement : écriture git uniquement, pas d'accès aux secrets GitHub Actions.
+
+- 16/12/2026 : veille réglementaire — audit des 5 sources, migration 0006, connecteur IORT opérationnel et testé (JORT n° 119), v0.6.0.

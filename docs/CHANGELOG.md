@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.0] — 16/12/2026
+### Ajouté
+- Veille réglementaire : audit des 5 sources (docs/REGULATORY_WATCH.md), migration 0006 (reg_sources, reg_documents, reg_articles, reg_analyses, reg_alerts, reg_scraping_logs, bucket privé `regulatory`).
+- Edge Function `regwatch` + pg_cron horaire ; connecteur IORT opérationnel (édition, PDF, sommaire FR/AR, pages exactes, classification, analyse IA à valider, alertes uniques).
+- Tests : 20 tests sur pages réelles, RLS 17/17.
+
 ## [0.5.0] — 16/12/2026
 ### Ajouté
 - Migration 0005 (Phase 2 lot B) : prestations, CRM (opportunités, interactions), demandes des industriels avec notification CRM, technologies et radar, publications, notifications ; RLS sur les 23 tables.

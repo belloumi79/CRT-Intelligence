@@ -20,4 +20,7 @@
 | TD-17 | 16/12/2026 | Aucune publication automatique ; seuil de pertinence 0,4 pour la file de relecture | Validation humaine obligatoire (charte) |
 | TD-18 | 16/12/2026 | Traduction FR par Cloudflare Workers AI (Gemma 4 26B), quota gratuit, jeton restreint | Gratuit sans carte, meilleure qualité terminologique testée ; original conservé, traduction étiquetée |
 | TD-19 | 16/12/2026 | Publication institutionnelle (bulletins, rapports) réservée direction/admin ; radar publiable par experts | Charte : validation obligatoire avant publication officielle |
+| TD-20 | 16/12/2026 | Veille réglementaire dans une Edge Function Deno (et non Python/GitHub Actions) ; OCR reporté sur GitHub Actions | Même socle que le moteur de veille, aucun secret à placer sur GitHub pour l'instant ; PDF du JORT avec couche texte |
+| TD-21 | 16/12/2026 | Archives réglementaires privées (équipe CRT), lien public vers la source officielle | Droits de reproduction de l'IORT (« tous droits réservés ») |
+| TD-22 | 16/12/2026 | L'alerte suit le niveau de l'analyse IA lorsqu'elle existe | Réduit les fausses alertes des mots-clés transversaux |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |
