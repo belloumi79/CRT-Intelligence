@@ -20,10 +20,15 @@ export default function Sources() {
   const [rows, setRows] = useState<Source[]>([])
   const [form, setForm] = useState(EMPTY)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [jobs, setJobs] = useState<{ id: string; status: string; trigger: string; created_at: string; items_found: number; items_new: number; items_duplicate: number; error: string | null; sources: { name: string } | null }[]>([])
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('sources').select('*').order('created_at')
     if (error) setMsg({ ok: false, text: error.message }); else setRows(data as Source[])
+    const { data: j } = await supabase.from('collection_jobs')
+      .select('id,status,trigger,created_at,items_found,items_new,items_duplicate,error,sources(name)')
+      .order('created_at', { ascending: false }).limit(15)
+    setJobs((j ?? []) as unknown as typeof jobs)
   }, [])
   useEffect(() => { void load() }, [load])
 
@@ -41,6 +46,7 @@ export default function Sources() {
   async function collect(s: Source) {
     const { error } = await supabase.from('collection_jobs').insert({ source_id: s.id, trigger: 'manual' })
     setMsg(error ? { ok: false, text: error.message } : { ok: true, text: t('adminx.collectQueued') })
+    void load()
   }
 
   return (
@@ -76,6 +82,25 @@ export default function Sources() {
                 <td className="p-3 text-xs">{s.last_checked_at ? `${new Date(s.last_checked_at).toLocaleString(i18n.language)} · ${s.last_status ?? ''}` : t('adminx.never')}</td>
                 <td className="p-3"><input type="checkbox" checked={s.active} onChange={() => void toggle(s)} aria-label={t('adminx.active')} /></td>
                 <td className="p-3 text-end"><button type="button" className="btn-ghost" onClick={() => void collect(s)} disabled={!s.active}>{t('adminx.collect')}</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2 className="text-xl font-semibold">{t('adminx.jobs')}</h2>
+      <div className="card overflow-x-auto p-0">
+        <table className="w-full text-sm">
+          <thead className="bg-loom text-ink-soft"><tr>
+            <th className="p-3 text-start">{t('adminx.name')}</th><th className="p-3 text-start">{t('adminx.status')}</th>
+            <th className="p-3 text-start">{t('adminx.jobCounts')}</th><th className="p-3 text-start">{t('adminx.lastCheck')}</th>
+          </tr></thead>
+          <tbody>
+            {jobs.map((j) => (
+              <tr key={j.id} className="border-t border-warp">
+                <td className="p-3">{j.sources?.name ?? '—'} <span className="text-xs text-ink-soft">({j.trigger})</span></td>
+                <td className={`p-3 ${j.status === 'failed' ? 'text-red-700' : ''}`}>{j.status}{j.error ? ` · ${j.error}` : ''}</td>
+                <td className="p-3">{j.items_found} / {j.items_new} / {j.items_duplicate}</td>
+                <td className="p-3 text-xs">{new Date(j.created_at).toLocaleString(i18n.language)}</td>
               </tr>
             ))}
           </tbody>
