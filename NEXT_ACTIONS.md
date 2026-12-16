@@ -1,9 +1,9 @@
 # NEXT_ACTIONS (par priorité)
 
 ## P0 — bloquants (utilisatrice)
-1. Ajouter la clé de déploiement `cle_deploiement_github/id_ed25519.pub` au dépôt (write access) → l'agent pousse `main` + `develop`.
-2. Créer son compte sur https://crt-intelligence.pages.dev/connexion, puis autoriser l'agent à lui attribuer le rôle `admin`.
-3. Valider : mot de passe minimum 10 côté Supabase ; choix d'un SMTP gratuit.
+1. ✅ Clé de déploiement ajoutée ; `main` + `develop` poussés (16/12/2026).
+2. ✅ Rôle `admin` attribué à belloumi.karim.professional@gmail.com (validé le 16/12/2026).
+3. SMTP Brevo : l'utilisatrice saisit la clé SMTP dans Supabase › Authentication › Emails ; l'agent vérifie ensuite. Valider le mot de passe minimum 10.
 4. Activer la 2FA Cloudflare / GitHub / Supabase.
 
 ## P0 — agent
