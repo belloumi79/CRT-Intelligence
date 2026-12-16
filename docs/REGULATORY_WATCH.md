@@ -60,6 +60,17 @@ Tests réels (16/12/2026) :
 - Panne simulée (URL FTTH erronée) : échec journalisé (HTTP 404), compteur à 1, puis remis à 0 au passage réussi suivant.
 - Incident corrigé : APII a d'abord dépassé la mémoire de l'Edge Function (PDF de 5 Mo et plus) ; 4 PDF (~20 Mo) de cette tentative restent dans le bucket, à traiter avec la politique de rétention.
 
+## 3 ter. Interface (v0.8.0, 16/12/2026)
+Écran `/admin/reglementaire` (`apps/web/src/pages/admin/RegWatch.tsx`, outils purs `src/lib/regwatch.ts`), visible par toute l'équipe CRT (permission `regwatch.read`), en français, anglais et arabe.
+- **Tableau de bord** : publications sur 7 jours, textes pertinents et alertes sur 30 jours, analyses à valider, sources en erreur ; dernières alertes ; état des sources.
+- **Dernières publications** : filtres source, pertinence, domaine ou sous-secteur, recherche dans les intitulés.
+- **Journal officiel** : éditions archivées, PDF de l'édition (lien signé de 10 min, bucket privé), sommaire complet groupé par ministère, intitulés FR et AR, page exacte.
+- **Impact par domaine** : textes de pertinence élevée ou moyenne sur 90 jours, par domaine et sous-secteur, avec la liste des textes.
+- **Analyses à valider** : quatre blocs séparés (texte officiel / résumé IA / analyse d'impact, hypothèse / points à valider). Valider, valider avec corrections ou rejeter ; note obligatoire pour corriger ou rejeter ; réservé à admin, expert, direction (déclencheur en base).
+- **Administration des sources** : activation, heures de passage (saisies en heure de Tunis, stockées en UTC), état, dernière erreur, lancement manuel ou relance, journal des collectes. Modification réservée aux admins (RLS) ; lancement manuel pour admin et veille.
+- La fonction `regwatch` accepte désormais, en plus du secret du cron, le jeton d'un utilisateur connecté ayant le rôle admin ou veille (une source à la fois), avec en-têtes CORS.
+- Vérifié le 16/12/2026 : requêtes de l'interface exécutées sur la base réelle avec une session administrateur (RLS active, visiteur anonyme : 0 ligne), lien signé du PDF du JORT 119, lancement manuel de Tunisia Textile (11 s).
+
 ## 4. Résultats des tests réels (16/12/2026)
 
 - JORT n° 119 du 15/12/2026 : détecté, PDF de l'édition archivé (1 142 205 octets, SHA-256 enregistré), 77 textes enregistrés avec leurs intitulés français **et** arabes, 5 textes potentiellement pertinents téléchargés, pages exactes 3018, 3029, 3056 retrouvées, 72 textes sans intérêt (nominations, concours…).

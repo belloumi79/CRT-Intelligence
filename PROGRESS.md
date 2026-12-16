@@ -32,3 +32,6 @@ Phases 2 à 9 (voir `docs/ROADMAP.md`).
 
 ## 16/12/2026 — v0.7.0 : connecteurs institutionnels
 FTTH, MFCPOLE, APII et Tunisia Textile testés sur les sites réels puis activés (voir docs/REGULATORY_WATCH.md §3 bis). Tests moteur 46/46.
+
+## 16/12/2026 — v0.8.0 : interface veille réglementaire
+/admin/reglementaire en ligne (6 onglets, FR/EN/AR), lancement manuel depuis l'interface. Tests web 21/21, moteur 46/46.
