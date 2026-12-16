@@ -101,7 +101,10 @@
       "categories": "Active domains",
       "proposed": "Proposed domains",
       "users": "Users",
-      "staff": "CRT team"
+      "staff": "CRT team",
+      "toReview": "Documents to review",
+      "published": "Published documents",
+      "sources": "Active sources"
     },
     "cat": {
       "add": "Add a domain",
@@ -134,5 +137,55 @@
   "footer": {
     "rights": "CRT-CETTEX — Textile Technical Centre, Tunisia",
     "free": "Built on free and open tools."
+  },
+  "watch": {
+    "search": "Search (e.g. polyester recycling, waterless dyeing)",
+    "allDomains": "All domains",
+    "results": "result(s)",
+    "open": "Open source",
+    "paywalled": "Paywalled",
+    "openAccess": "Open access",
+    "noResult": "No published document matches this search."
+  },
+  "adminx": {
+    "sources": "Watch sources",
+    "documents": "Document review",
+    "companies": "Companies",
+    "name": "Name",
+    "kind": "Type",
+    "api": "API",
+    "url": "Address",
+    "query": "Query",
+    "reliability": "Reliability (1-5)",
+    "interval": "Frequency (min)",
+    "terms": "Terms of use",
+    "active": "Active",
+    "add": "Add",
+    "collect": "Run collection",
+    "collectQueued": "Collection requested: it will run at the watch engine's next pass.",
+    "lastCheck": "Last check",
+    "never": "Never",
+    "status": "Status",
+    "filter": "Filter",
+    "validate": "Validate",
+    "publish": "Publish",
+    "reject": "Reject",
+    "archive": "Archive",
+    "toReview": "To review",
+    "emptyDocs": "No document in this queue.",
+    "city": "City",
+    "governorate": "Governorate",
+    "website": "Website",
+    "size": "Headcount",
+    "demo": "Demo",
+    "st": {
+      "collected": "Collected",
+      "analyzing": "Analysing",
+      "to_review": "To review",
+      "validated": "Validated",
+      "published": "Published",
+      "rejected": "Rejected",
+      "archived": "Archived"
+    }
   }
 }

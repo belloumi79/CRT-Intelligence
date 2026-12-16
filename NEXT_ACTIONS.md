@@ -1,16 +1,14 @@
 # NEXT_ACTIONS (par priorité)
 
-## P0 — bloquants (utilisatrice)
-1. ✅ Clé de déploiement ajoutée ; `main` + `develop` poussés (16/12/2026).
-2. ✅ Rôle `admin` attribué à belloumi.karim.professional@gmail.com (validé le 16/12/2026).
-3. SMTP Brevo : l'utilisatrice saisit la clé SMTP dans Supabase › Authentication › Emails ; l'agent vérifie ensuite. Valider le mot de passe minimum 10.
-4. Activer la 2FA Cloudflare / GitHub / Supabase.
+## Utilisatrice
+1. Activer la 2FA Cloudflare / GitHub / Supabase.
+2. (Facultatif) Fournir un jeton GitHub à portée limitée ou ajouter les secrets du dépôt pour le déploiement automatique depuis GitHub Actions.
 
-## P0 — agent
-5. Après push : secrets GitHub (`CLOUDFLARE_API_TOKEN`/clé, `CLOUDFLARE_ACCOUNT_ID`, variables Vite) et workflow de déploiement automatique.
-6. Découpage du bundle par routes (lazy loading).
-7. Ajouter les tests RLS au CI (job manuel, jeton Supabase en secret).
+## Agent — Phase 3 (moteur de veille)
+3. `services/ingestion` (Python) : connecteurs Crossref, OpenAlex, DOAJ, Europe PMC, arXiv, RSS ; normalisation ; empreinte (DOI > URL canonique > titre normalisé) ; insertion statut `to_review` ; `collection_jobs` + logs ; respect des quotas (mailto, délais).
+4. Classification déterministe par mots-clés de la taxonomie (origin=auto, confiance) ; score de pertinence.
+5. Workflow GitHub Actions planifié (quotidien) + traitement des collectes manuelles en file ; secret `SUPABASE_SECRET_KEY` à créer par l'utilisatrice dans GitHub (l'agent ne peut pas écrire les secrets avec une clé de déploiement).
+6. Tests unitaires Python (parsers, déduplication) + test d'intégration en transaction annulée.
 
-## P1 — Phase 2
-8. Migration 0002 : `companies`, `company_contacts`, `sources`, `documents`, `document_categories`, `document_tags`, `collection_jobs`, `collection_logs` + RLS + FTS (tsvector FR/EN, unaccent) + tests.
-9. Migration 0003 : CRM, prestations (données de démonstration étiquetées), publications, notifications.
+## Agent — Phase 2 lot B
+7. Migration 0003 : CRM (pipeline 8 étapes, interactions, affectations), prestations (démo étiquetée), technologies + radar, publications, notifications + RLS + tests.

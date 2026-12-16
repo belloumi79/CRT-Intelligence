@@ -20,4 +20,4 @@ Suppression de table/données, reset Supabase, modification de sécurité sensib
 React/TS/Vite/Tailwind (Pages) → Supabase (Postgres+RLS+Auth+Storage+pgvector) ; Python sur GitHub Actions pour la collecte ; Workers pour API légère ; IA via interface abstraite (none/ollama/supabase-gte). Détails : `docs/ARCHITECTURE.md`.
 
 ## État général (16/12/2026)
-Phase 0 terminée. Phase 1 livrée en préproduction (socle, auth, rôles, admin). Push GitHub en attente de la clé de déploiement.
+Phases 0 et 1 terminées ; Phase 2 lot A (veille) livré et déployé. Prochaine : Phase 3 moteur de veille Python.
