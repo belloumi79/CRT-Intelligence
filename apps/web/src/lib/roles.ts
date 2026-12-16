@@ -11,6 +11,10 @@ export const PERMISSIONS = {
   'settings.manage': ['admin'],
   'audit.read': ['admin', 'direction'],
   'dashboard.read': ['admin', 'direction'],
+  'sources.manage': ['admin', 'veille'],
+  'documents.review': ['admin', 'veille', 'expert', 'direction'],
+  'documents.publish': ['admin', 'expert', 'direction'],
+  'companies.manage': ['admin', 'crm', 'direction'],
 } as const satisfies Record<string, readonly AppRole[]>
 
 export type Permission = keyof typeof PERMISSIONS
