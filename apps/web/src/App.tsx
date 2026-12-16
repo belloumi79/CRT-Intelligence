@@ -17,6 +17,7 @@ const Users = lazy(() => import('./pages/admin/Users'))
 const Sources = lazy(() => import('./pages/admin/Sources'))
 const Documents = lazy(() => import('./pages/admin/Documents'))
 const Companies = lazy(() => import('./pages/admin/Companies'))
+const RegWatch = lazy(() => import('./pages/admin/RegWatch'))
 
 const SECTIONS = [
   ['actualites', 'news', 'news'], ['innovations', 'innovations', 'innovations'],
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="admin" element={<RequirePermission permission="admin.access"><AdminLayout /></RequirePermission>}>
             <Route index element={<Dashboard />} />
             <Route path="documents" element={<RequirePermission permission="documents.review"><Documents /></RequirePermission>} />
+            <Route path="reglementaire" element={<RequirePermission permission="regwatch.read"><RegWatch /></RequirePermission>} />
             <Route path="sources" element={<RequirePermission permission="sources.manage"><Sources /></RequirePermission>} />
             <Route path="entreprises" element={<RequirePermission permission="companies.manage"><Companies /></RequirePermission>} />
             <Route path="taxonomie" element={<RequirePermission permission="categories.manage"><Categories /></RequirePermission>} />

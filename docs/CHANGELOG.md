@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 16/12/2026
+- Interface « Veille réglementaire et institutionnelle » (/admin/reglementaire) : tableau de bord, publications, Journal officiel, impact par domaine, validation des analyses, administration des sources ; FR/EN/AR.
+- Lancement manuel d'une collecte depuis l'interface (jeton utilisateur admin/veille, CORS).
+- Tests web : 21.
+
 ## 0.7.0 — 16/12/2026
 - Veille réglementaire, phase 5 : connecteurs FTTH et MFCPOLE (API WordPress), APII (8 rubriques), Tunisia Textile ; chaîne commune des publications (doublons, modifications, PDF, classification, IA, alertes).
 - Planification échelonnée des cinq sources ; budget de temps par invocation.

@@ -26,4 +26,6 @@
 | TD-23 | 16/12/2026 | Première collecte d'une source = historique sans alerte ni téléchargement massif | Évite d'inonder l'équipe et le stockage gratuit |
 | TD-24 | 16/12/2026 | Sources sectorielles : « élevée » réservée aux opportunités ou sujets réglementaires dans l'intitulé ; alerte au niveau le plus prudent (mots-clés, IA) | Une fédération textile publie surtout des actualités pertinentes mais non urgentes |
 | TD-25 | 16/12/2026 | PDF ≤ 8 Mo et 20 pages extraites dans l'Edge Function ; au-delà, OCR/extraction hors Edge (GitHub Actions) | Limite mémoire constatée sur APII |
+| TD-26 | 16/12/2026 | Heures de passage saisies en heure de Tunis (UTC+1 fixe) et stockées en UTC | Lisible pour l'équipe, planification sans ambiguïté |
+| TD-27 | 16/12/2026 | Archives ouvertes par lien signé de 10 minutes | Le bucket reste privé (droits de l'IORT réservés) |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |

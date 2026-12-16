@@ -4,8 +4,8 @@
 1. ✅ Phase 5 (16/12/2026) : FTTH, MFCPOLE, APII, Tunisia Textile actifs (v0.7.0). À surveiller : premiers passages planifiés.
 2. IORT : rattrapage des éditions manquées via « Recherche journal ».
 3. OCR (Tesseract fra+ara) via GitHub Actions : nécessite un secret ajouté par l'utilisatrice.
-4. PROCHAINE TÂCHE — Interface « Veille réglementaire et institutionnelle » (tableau de bord, publications, Journal officiel, impacts, administration des sources).
-5. Notifications : e-mail Brevo, résumé quotidien, centres d'intérêt par utilisateur.
+4. ✅ (v0.8.0) Interface « Veille réglementaire et institutionnelle » (tableau de bord, publications, Journal officiel, impacts, administration des sources).
+5. PROCHAINE TÂCHE — Notifications : e-mail Brevo, résumé quotidien, centres d'intérêt par utilisateur.
 6. Politique de rétention du stockage : à proposer et faire valider.
 
 # NEXT_ACTIONS (par priorité)
