@@ -11,10 +11,11 @@
 - Mon compte (édition réelle du profil).
 - Administration : tableau de bord (compteurs réels), taxonomie (CRUD réel, statut), utilisateurs et rôles (admin).
 - Migration 0002 (veille, entreprises, recherche, workflow) — 18/18 tests RLS ; 5 sources ouvertes ; page Veille ; admin documents/sources/entreprises.
+- Phase 3 : Edge Function `collect` (v4) + pg_cron horaire ; 74 documents au premier passage ; 13 tests moteur.
 - 16 tests Vitest OK (11 au départ) ; typecheck OK ; build OK ; déployé sur Cloudflare Pages.
 
 ## En cours
-- Phase 2 lot A livré ; Phase 3 (moteur de veille) ensuite.
+- Phase 3 livrée (moteur de veille actif) ; prochaine : Phase 2 lot B (CRM, prestations, publications).
 
 ## Restant
 Phases 2 à 9 (voir `docs/ROADMAP.md`).

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "lint": "tsc -p tsconfig.json"
+    "lint": "tsc -p tsconfig.json",
+    "test:engine": "vitest run --root ../../supabase/functions"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

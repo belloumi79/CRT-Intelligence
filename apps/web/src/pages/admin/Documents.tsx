@@ -6,7 +6,7 @@ import { can } from '../../lib/roles'
 
 const STATUSES = ['to_review', 'collected', 'analyzing', 'validated', 'published', 'rejected', 'archived'] as const
 type Status = (typeof STATUSES)[number]
-interface Doc { id: string; title: string; abstract: string | null; url: string | null; doi: string | null; status: Status; published_on: string | null; is_demo: boolean; access: string }
+interface Doc { relevance: number | null; metadata: { source_name?: string } | null; document_categories: { origin: string; categories: { name_fr: string; name_en: string; name_ar: string } | null }[]; id: string; title: string; abstract: string | null; url: string | null; doi: string | null; status: Status; published_on: string | null; is_demo: boolean; access: string }
 
 /** Transitions proposées par l'interface (la base contrôle les droits). */
 export function nextActions(status: Status, canPublish: boolean): Status[] {
@@ -27,9 +27,9 @@ export default function Documents() {
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('documents')
-      .select('id,title,abstract,url,doi,status,published_on,is_demo,access').eq('status', status)
-      .order('created_at', { ascending: false }).limit(50)
-    setMsg(error?.message ?? null); setDocs((data ?? []) as Doc[])
+      .select('id,title,abstract,url,doi,status,published_on,is_demo,access,relevance,metadata,document_categories(origin,categories(name_fr,name_en,name_ar))').eq('status', status)
+      .order('relevance', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }).limit(50)
+    setMsg(error?.message ?? null); setDocs((data ?? []) as unknown as Doc[])
   }, [status])
   useEffect(() => { void load() }, [load])
 
@@ -56,10 +56,21 @@ export default function Documents() {
               <div className="flex flex-wrap gap-2 text-xs text-ink-soft">
                 {d.published_on && <span>{new Date(d.published_on).toLocaleDateString(i18n.language)}</span>}
                 <span>{d.access}</span>
+                {d.metadata?.source_name && <span>· {d.metadata.source_name}</span>}
+                {d.relevance !== null && <span className="font-semibold text-thread-dark">{t('adminx.relevance')} {Math.round(d.relevance * 100)} %</span>}
                 {d.is_demo && <span className="rounded bg-signal/20 px-2">{t('common.demo')}</span>}
               </div>
               <h2 className="mt-1 font-semibold">{d.title}</h2>
               {d.abstract && <p className="mt-1 line-clamp-3 text-sm text-ink-soft">{d.abstract}</p>}
+              {d.document_categories.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {d.document_categories.map((dc, i) => dc.categories && (
+                    <span key={i} className="rounded-full bg-loom px-2 py-0.5 text-xs" title={dc.origin === 'auto' ? t('adminx.autoClass') : ''}>
+                      {i18n.language === 'ar' ? dc.categories.name_ar : i18n.language === 'en' ? dc.categories.name_en : dc.categories.name_fr}{dc.origin === 'auto' ? ' ·auto' : ''}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {(d.url || d.doi) && <a className="text-sm text-thread-dark underline" target="_blank" rel="noopener noreferrer" href={d.url ?? `https://doi.org/${d.doi}`}>{t('watch.open')}</a>}
                 {nextActions(d.status, canPublish).map((to) => (
