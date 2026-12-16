@@ -35,6 +35,9 @@ def as_user(uid, sql):
 CASES = [
     ("anon_voit_uniquement_publies", "set local role anon; select count(*)=1 as ok from public.documents"),
     ("anon_recherche_sans_accents", "set local role anon; select count(*)=1 as ok from public.search_documents('depolymerisation')"),
+    ("anon_recherche_titre_fr", "update public.documents set title_fr='Tissage zorglubien', translation_status='done' where fingerprint='fp-pub'; set local role anon; select count(*)=1 and bool_and(machine_translated) and bool_and(title_original='Recyclage chimique du polyester') as ok from public.search_documents('zorglubien')"),
+    ("anon_traduction_brouillon_invisible", "update public.documents set title_fr='Secret zorglubien' where fingerprint='fp-draft'; set local role anon; select count(*)=0 as ok from public.search_documents('secret zorglubien')"),
+    ("industriel_ne_valide_pas_traduction", as_user(INDUS, "with u as (update public.documents set translation_status='reviewed' where fingerprint='fp-pub' returning 1) select count(*)=0 as ok from u")),
     ("anon_recherche_ignore_brouillon", "set local role anon; select count(*)=0 as ok from public.search_documents('brouillon')"),
     ("anon_aucune_source", "set local role anon; select count(*)=0 as ok from public.sources", "permission denied"),
     ("industriel_aucune_source", as_user(INDUS, "select count(*)=0 as ok from public.sources")),
@@ -42,7 +45,7 @@ CASES = [
     ("industriel_modifie_son_entreprise", as_user(INDUS, "with u as (update public.companies set city='Monastir' returning 1) select count(*)=1 as ok from u")),
     ("autre_ne_voit_aucune_entreprise", as_user(OTHER, "select count(*)=0 as ok from public.companies")),
     ("industriel_ne_cree_pas_document", as_user(INDUS, "insert into public.documents(title,fingerprint) values ('x','fp-x')"), "row-level security"),
-    ("veille_voit_brouillons", as_user(VEILLE, "select count(*)=2 as ok from public.documents")),
+    ("veille_voit_brouillons", as_user(VEILLE, "select count(*)=2 as ok from public.documents where fingerprint in ('fp-pub','fp-draft')")),
     ("veille_ajoute_source", as_user(VEILLE, "insert into public.sources(name,kind,url) values ('Crossref','api','https://api.crossref.org/works'); select true as ok")),
     ("veille_ne_publie_pas", as_user(VEILLE, "update public.documents set status='published' where fingerprint='fp-draft'"), "réservée aux experts"),
     ("veille_ne_cree_pas_publie", as_user(VEILLE, "insert into public.documents(title,fingerprint,status) values ('x','fp-y','published')"), "row-level security"),

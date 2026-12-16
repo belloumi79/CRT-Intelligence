@@ -6,7 +6,7 @@ import { can } from '../../lib/roles'
 
 const STATUSES = ['to_review', 'collected', 'analyzing', 'validated', 'published', 'rejected', 'archived'] as const
 type Status = (typeof STATUSES)[number]
-interface Doc { relevance: number | null; metadata: { source_name?: string } | null; document_categories: { origin: string; categories: { name_fr: string; name_en: string; name_ar: string } | null }[]; id: string; title: string; abstract: string | null; url: string | null; doi: string | null; status: Status; published_on: string | null; is_demo: boolean; access: string }
+interface Doc { title_fr: string | null; abstract_fr: string | null; translation_status: string; relevance: number | null; metadata: { source_name?: string } | null; document_categories: { origin: string; categories: { name_fr: string; name_en: string; name_ar: string } | null }[]; id: string; title: string; abstract: string | null; url: string | null; doi: string | null; status: Status; published_on: string | null; is_demo: boolean; access: string }
 
 /** Transitions proposées par l'interface (la base contrôle les droits). */
 export function nextActions(status: Status, canPublish: boolean): Status[] {
@@ -27,7 +27,7 @@ export default function Documents() {
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('documents')
-      .select('id,title,abstract,url,doi,status,published_on,is_demo,access,relevance,metadata,document_categories(origin,categories(name_fr,name_en,name_ar))').eq('status', status)
+      .select('id,title,abstract,title_fr,abstract_fr,translation_status,url,doi,status,published_on,is_demo,access,relevance,metadata,document_categories(origin,categories(name_fr,name_en,name_ar))').eq('status', status)
       .order('relevance', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }).limit(50)
     setMsg(error?.message ?? null); setDocs((data ?? []) as unknown as Doc[])
   }, [status])
@@ -35,6 +35,11 @@ export default function Documents() {
 
   async function move(d: Doc, to: Status) {
     const { error } = await supabase.from('documents').update({ status: to }).eq('id', d.id)
+    setMsg(error?.message ?? null); void load()
+  }
+  async function setTranslation(d: Doc, to: 'reviewed' | 'pending') {
+    const patch = to === 'pending' ? { translation_status: 'pending', translation_attempts: 0 } : { translation_status: 'reviewed' }
+    const { error } = await supabase.from('documents').update(patch).eq('id', d.id)
     setMsg(error?.message ?? null); void load()
   }
   const label: Record<string, string> = { validated: 'validate', published: 'publish', rejected: 'reject', archived: 'archive' }
@@ -60,8 +65,16 @@ export default function Documents() {
                 {d.relevance !== null && <span className="font-semibold text-thread-dark">{t('adminx.relevance')} {Math.round(d.relevance * 100)} %</span>}
                 {d.is_demo && <span className="rounded bg-signal/20 px-2">{t('common.demo')}</span>}
               </div>
-              <h2 className="mt-1 font-semibold">{d.title}</h2>
-              {d.abstract && <p className="mt-1 line-clamp-3 text-sm text-ink-soft">{d.abstract}</p>}
+              <h2 className="mt-1 font-semibold">{d.title_fr ?? d.title}</h2>
+              {(d.abstract_fr ?? d.abstract) && <p className="mt-1 line-clamp-3 text-sm text-ink-soft">{d.abstract_fr ?? d.abstract}</p>}
+              <TranslationNote status={d.translation_status} />
+              {d.title_fr && (
+                <details className="mt-1 text-xs text-ink-soft">
+                  <summary className="cursor-pointer">{t('tr.original')}</summary>
+                  <p className="mt-1 font-semibold" lang="en">{d.title}</p>
+                  {d.abstract && <p className="mt-1 line-clamp-6" lang="en">{d.abstract}</p>}
+                </details>
+              )}
               {d.document_categories.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1">
                   {d.document_categories.map((dc, i) => dc.categories && (
@@ -73,6 +86,8 @@ export default function Documents() {
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {(d.url || d.doi) && <a className="text-sm text-thread-dark underline" target="_blank" rel="noopener noreferrer" href={d.url ?? `https://doi.org/${d.doi}`}>{t('watch.open')}</a>}
+                {d.translation_status === 'done' && <button type="button" className="btn-ghost" onClick={() => void setTranslation(d, 'reviewed')}>{t('tr.approve')}</button>}
+                {['done', 'failed', 'reviewed'].includes(d.translation_status) && <button type="button" className="btn-ghost" onClick={() => void setTranslation(d, 'pending')}>{t('tr.retry')}</button>}
                 {nextActions(d.status, canPublish).map((to) => (
                   <button key={to} type="button" className={to === 'published' ? 'btn-primary' : 'btn-ghost'} onClick={() => void move(d, to)}>{t(`adminx.${label[to]}`)}</button>
                 ))}
@@ -83,4 +98,11 @@ export default function Documents() {
       )}
     </div>
   )
+}
+
+function TranslationNote({ status }: { status: string }) {
+  const { t } = useTranslation()
+  if (status === 'not_needed') return null
+  const cls = status === 'failed' ? 'text-red-700' : status === 'reviewed' ? 'text-thread-dark' : 'text-ink-soft'
+  return <p className={`mt-1 text-xs italic ${cls}`}>{t(`tr.st.${status}`)}</p>
 }

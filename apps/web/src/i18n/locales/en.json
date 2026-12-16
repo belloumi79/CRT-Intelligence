@@ -191,5 +191,18 @@
     "autoClass": "Automatic keyword classification, to be checked",
     "jobs": "Recent collections",
     "jobCounts": "Found / new / duplicates"
+  },
+  "tr": {
+    "machine": "Machine translation, to be checked",
+    "original": "Show original text",
+    "originalTitle": "Original title",
+    "approve": "Approve translation",
+    "retry": "Translate again",
+    "st": {
+      "pending": "French translation pending",
+      "done": "Machine translation, not reviewed",
+      "failed": "Machine translation failed",
+      "reviewed": "Translation reviewed by an expert"
+    }
   }
 }

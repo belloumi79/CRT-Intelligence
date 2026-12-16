@@ -7,6 +7,7 @@ import { EmptyState, PageHeader } from '../components/EmptyState'
 export interface SearchHit {
   id: string; title: string; summary: string | null; url: string | null; doi: string | null
   published_on: string | null; doc_type: string; access: 'open' | 'paywalled' | 'unknown'; language: string | null
+  title_original: string; machine_translated: boolean
 }
 
 export default function Watch() {
@@ -53,7 +54,10 @@ export default function Watch() {
                         {h.access === 'paywalled' ? t('watch.paywalled') : h.access === 'open' ? t('watch.openAccess') : ''}
                       </span>
                     </div>
-                    <h2 className="mt-2 text-lg font-semibold">{h.title}</h2>
+                    <h2 className="mt-2 text-lg font-semibold" lang={h.machine_translated ? 'fr' : undefined}>{h.title}</h2>
+                    {h.machine_translated && (
+                      <p className="text-xs italic text-ink-soft" title={h.title_original}>{t('tr.machine')} · <span lang="en">{t('tr.originalTitle')} : {h.title_original}</span></p>
+                    )}
                     {h.summary && <p className="mt-1 text-sm text-ink-soft">{h.summary}</p>}
                     {(h.url || h.doi) && (
                       <a className="mt-3 inline-block text-sm font-semibold text-thread-dark underline" target="_blank" rel="noopener noreferrer"

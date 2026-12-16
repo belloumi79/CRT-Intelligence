@@ -35,3 +35,13 @@ API de gestion Supabase : `POST /v1/projects/{ref}/functions/deploy?slug=collect
 
 ## Coûts
 Gratuit : Edge Functions (500 000 appels/mois inclus), environ 720 appels/mois ; APIs sources gratuites.
+
+## Traduction française (16/12/2026)
+- Edge Function `translate`, planifiée toutes les 15 minutes (`crt-translate-15min`, fichier `supabase/cron/translate_quarter.sql`), 9 documents par passage (3 en parallèle), par pertinence décroissante.
+- Modèle : `@cf/google/gemma-4-26b-a4b-it` via Cloudflare Workers AI, **quota gratuit** de 10 000 neurones/jour (environ 14 neurones par document, soit environ 650 documents/jour). Au-delà, l'API refuse (plan gratuit, aucune facturation possible) et la file reprend le lendemain.
+- Comparaison faite : m2m100 traduisait « yarns » par « filets » ; Mistral Small coûte 2× plus ; GLM n'a pas traduit. Gemma 4 retenu.
+- Jeton Cloudflare **limité à Workers AI (lecture)**, créé le 16/12/2026, stocké uniquement en secret de fonction (`CF_AI_TOKEN`, `CF_ACCOUNT_ID`).
+- Colonnes : `title_fr`, `abstract_fr`, `translation_status` (pending, done, failed, not_needed, reviewed), `translation_model`, `translated_at`, `translation_attempts` (3 essais max).
+- Garde-fous : détection du français (pas de traduction inutile), contrôle de vraisemblance (longueur, langue), original toujours conservé, mention « Traduction automatique, à vérifier » à l'écran ; un expert peut valider la traduction ou relancer.
+- Recherche : `search_documents` cherche aussi dans le français et renvoie le titre français, le titre original et `machine_translated`.
+- Données envoyées à Cloudflare : uniquement titres et résumés publics des publications.

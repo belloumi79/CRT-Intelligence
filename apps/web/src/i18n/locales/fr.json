@@ -191,5 +191,18 @@
     "autoClass": "Classement automatique par mots-clés, à vérifier",
     "jobs": "Dernières collectes",
     "jobCounts": "Trouvés / nouveaux / doublons"
+  },
+  "tr": {
+    "machine": "Traduction automatique, à vérifier",
+    "original": "Voir le texte original",
+    "originalTitle": "Titre original",
+    "approve": "Valider la traduction",
+    "retry": "Retraduire",
+    "st": {
+      "pending": "Traduction française en attente",
+      "done": "Traduction automatique, non relue",
+      "failed": "Échec de la traduction automatique",
+      "reviewed": "Traduction relue par un expert"
+    }
   }
 }

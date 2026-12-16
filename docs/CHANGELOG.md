@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] — 16/12/2026
+### Ajouté
+- Traduction française automatique des documents (Edge Function `translate`, Cloudflare Workers AI gratuit, toutes les 15 min), mention « traduction automatique », validation ou relance par un expert.
+- Migration 0004 : colonnes de traduction, recherche dans le texte français.
+- Clé OpenAlex gratuite activée.
+- Tests : moteur 18/18, RLS veille 21/21.
+
 ## [0.3.0] — 16/12/2026
 ### Ajouté
 - Moteur de veille : Edge Function `collect` planifiée chaque heure (pg_cron + pg_net, secret dans Vault).
