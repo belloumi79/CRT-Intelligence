@@ -33,7 +33,7 @@ def as_user(uid, sql):
     return f"set local role authenticated; set local request.jwt.claims = '{claims}'; {sql}"
 
 CASES = [
-    ("anon_voit_uniquement_publies", "set local role anon; select count(*)=1 as ok from public.documents"),
+    ("anon_voit_uniquement_publies", "set local role anon; select count(*)=1 and bool_and(status='published') as ok from public.documents"),
     ("anon_recherche_sans_accents", "set local role anon; select count(*)=1 as ok from public.search_documents('depolymerisation')"),
     ("anon_recherche_titre_fr", "update public.documents set title_fr='Tissage zorglubien', translation_status='done' where fingerprint='fp-pub'; set local role anon; select count(*)=1 and bool_and(machine_translated) and bool_and(title_original='Recyclage chimique du polyester') as ok from public.search_documents('zorglubien')"),
     ("anon_traduction_brouillon_invisible", "update public.documents set title_fr='Secret zorglubien' where fingerprint='fp-draft'; set local role anon; select count(*)=0 as ok from public.search_documents('secret zorglubien')"),

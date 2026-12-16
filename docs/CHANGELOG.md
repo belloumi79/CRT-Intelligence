@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] — 16/12/2026
+### Ajouté
+- Migration 0005 (Phase 2 lot B) : prestations, CRM (opportunités, interactions), demandes des industriels avec notification CRM, technologies et radar, publications, notifications ; RLS sur les 23 tables.
+- 32 tests RLS (`tests/rls/test_rls_crm.py`) ; total RLS 67/67.
+### Non inclus
+- Écrans d'administration du lot B (prochaine étape) ; aucun contenu de prestation saisi (à fournir par le CRT).
+
 ## [0.4.0] — 16/12/2026
 ### Ajouté
 - Traduction française automatique des documents (Edge Function `translate`, Cloudflare Workers AI gratuit, toutes les 15 min), mention « traduction automatique », validation ou relance par un expert.

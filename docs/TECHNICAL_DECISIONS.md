@@ -19,4 +19,5 @@
 | TD-16 | 16/12/2026 | Moteur de veille en Edge Function Supabase (TypeScript/Deno) planifiée par pg_cron, au lieu de Python sur GitHub Actions | La clé de service est disponible nativement dans la fonction : aucun secret à copier dans GitHub ; gratuit ; Python reste possible pour des traitements lourds |
 | TD-17 | 16/12/2026 | Aucune publication automatique ; seuil de pertinence 0,4 pour la file de relecture | Validation humaine obligatoire (charte) |
 | TD-18 | 16/12/2026 | Traduction FR par Cloudflare Workers AI (Gemma 4 26B), quota gratuit, jeton restreint | Gratuit sans carte, meilleure qualité terminologique testée ; original conservé, traduction étiquetée |
+| TD-19 | 16/12/2026 | Publication institutionnelle (bulletins, rapports) réservée direction/admin ; radar publiable par experts | Charte : validation obligatoire avant publication officielle |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |

@@ -15,7 +15,7 @@
 - 16 tests Vitest OK (11 au départ) ; typecheck OK ; build OK ; déployé sur Cloudflare Pages.
 
 ## En cours
-- Phase 3 livrée (moteur de veille actif) ; prochaine : Phase 2 lot B (CRM, prestations, publications).
+- Phase 3 livrée (moteur de veille actif) + traduction FR automatique ; Phase 2 lot B : base + RLS livrées (0005), écrans à faire.
 
 ## Restant
 Phases 2 à 9 (voir `docs/ROADMAP.md`).
