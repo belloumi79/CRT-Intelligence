@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — 22/12/2026
+- P4 (issu de ProdTrack) : migration 0007 (personnel, prestations réalisées, facturation séparée, heures-homme avec plafond de 24 h par personne et par jour, fonction `company_activity_stats`), RLS et journal d'audit.
+- Écran « Prestations et heures » (/admin/prestations, FR/EN/AR) : Prestations, Heures-homme (total mensuel, export CSV), Statistiques par entreprise (export CSV), Personnel.
+- Montants visibles uniquement par direction, CRM et admin.
+- Tests : web 25, RLS P4 22.
+
 ## 0.8.0 — 16/12/2026
 - Interface « Veille réglementaire et institutionnelle » (/admin/reglementaire) : tableau de bord, publications, Journal officiel, impact par domaine, validation des analyses, administration des sources ; FR/EN/AR.
 - Lancement manuel d'une collecte depuis l'interface (jeton utilisateur admin/veille, CORS).

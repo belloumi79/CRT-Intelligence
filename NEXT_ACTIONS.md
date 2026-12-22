@@ -8,6 +8,10 @@
 5. PROCHAINE TÂCHE — Notifications : e-mail Brevo, résumé quotidien, centres d'intérêt par utilisateur.
 6. Politique de rétention du stockage : à proposer et faire valider.
 
+## Intégration ProdTrack (docs/PRODTRACK_INTEGRATION.md)
+- ✅ P4 (22/12/2026, v0.9.0) : prestations réalisées, heures-homme, statistiques par entreprise — /admin/prestations.
+- P1, P2, P3, P5 : en attente du code source ProdTrack, des données, de l'inventaire matériel et du feu vert de l'utilisatrice.
+
 # NEXT_ACTIONS (par priorité)
 
 ## Utilisatrice
