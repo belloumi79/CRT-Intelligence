@@ -48,7 +48,7 @@ Architecture cible :
 - **P1** : lots, machines, étapes, scan QR (PWA), espace client en lecture.
 - **P2** : maintenance et rappels e-mail.
 - **P3** : ingestion IoT depuis le Raspberry Pi, tableaux eau et énergie en temps réel, alertes de dépassement et de gaz.
-- **P4** : prestations, heures-homme et statistiques par entreprise (extension du CRM du lot B).
+- **P4** : prestations, heures-homme et statistiques par entreprise (extension du CRM du lot B). ✅ Livré le 22/12/2026 (v0.9.0, migration 0007, /admin/prestations).
 - **P5** : prédiction IA (reprise du modèle et du jeu de données de ProdTrack, revalidation).
 
 ## 6. Prérequis à obtenir

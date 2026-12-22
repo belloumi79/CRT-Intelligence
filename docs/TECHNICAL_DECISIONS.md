@@ -28,4 +28,6 @@
 | TD-25 | 16/12/2026 | PDF ≤ 8 Mo et 20 pages extraites dans l'Edge Function ; au-delà, OCR/extraction hors Edge (GitHub Actions) | Limite mémoire constatée sur APII |
 | TD-26 | 16/12/2026 | Heures de passage saisies en heure de Tunis (UTC+1 fixe) et stockées en UTC | Lisible pour l'équipe, planification sans ambiguïté |
 | TD-27 | 16/12/2026 | Archives ouvertes par lien signé de 10 minutes | Le bucket reste privé (droits de l'IORT réservés) |
+| TD-28 | 21/12/2026 | Facturation des prestations dans une table séparée (`delivery_billing`), lisible par direction, CRM et admin seulement ; statistiques par fonction `security invoker` | Données financières à droits restreints ; chacun ne voit dans les statistiques que ce que la RLS lui permet, montants nuls sinon |
+| TD-29 | 21/12/2026 | Personnel du CRT (`staff_members`) distinct des comptes ; heures-homme plafonnées à 24 h par personne et par jour (trigger) | Le personnel n'a pas forcément de compte ; cohérence des feuilles de temps |
 | TD-11 | 16/12/2026 | Aucun contenu institutionnel inventé : rubriques vides avec message explicite | Règle « ne jamais inventer les prestations du CRT » |

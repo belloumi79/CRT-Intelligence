@@ -12,3 +12,4 @@ __pycache__/
 .wrangler/
 supabase/.temp/
 supabase/.branches/
+*.tsbuildinfo

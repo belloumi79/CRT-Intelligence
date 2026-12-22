@@ -35,3 +35,6 @@ FTTH, MFCPOLE, APII et Tunisia Textile testés sur les sites réels puis activé
 
 ## 16/12/2026 — v0.8.0 : interface veille réglementaire
 /admin/reglementaire en ligne (6 onglets, FR/EN/AR), lancement manuel depuis l'interface. Tests web 21/21, moteur 46/46.
+
+## 22/12/2026 — v0.9.0 : P4 prestations, heures-homme et statistiques
+Migration 0007 appliquée en production (tests RLS 22/22). Écran /admin/prestations en ligne (4 onglets, FR/EN/AR, exports CSV). Tests web 25/25, typecheck et build OK.

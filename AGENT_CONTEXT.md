@@ -27,3 +27,4 @@ Voir docs/REGULATORY_WATCH.md. Edge Function `regwatch` (index.ts, lib.ts, sched
 
 - 16/12/2026 v0.7.0 : les 5 sources de veille réglementaire sont actives (regwatch : iort.ts, wordpress.ts, apii.ts, tunisiatextile.ts, pubs.ts, shared.ts). Prochaine tâche : interface veille réglementaire puis notifications.
 - 16/12/2026 v0.8.0 : interface /admin/reglementaire (RegWatch.tsx). Prochaine tâche : notifications (préférences de domaines par utilisateur, e-mail Brevo, résumé quotidien, alerte immédiate, sans doublon).
+- 22/12/2026 v0.9.0 : P4 ProdTrack livré — migration 0007 (staff_members, service_deliveries, delivery_billing, timesheet_entries, company_activity_stats) et écran /admin/prestations (Deliveries.tsx, lib/deliveries.ts). Voir docs/PRODTRACK_INTEGRATION.md.
