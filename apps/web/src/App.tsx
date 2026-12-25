@@ -19,6 +19,7 @@ const Documents = lazy(() => import('./pages/admin/Documents'))
 const Companies = lazy(() => import('./pages/admin/Companies'))
 const RegWatch = lazy(() => import('./pages/admin/RegWatch'))
 const Deliveries = lazy(() => import('./pages/admin/Deliveries'))
+const Assistant = lazy(() => import('./pages/Assistant'))
 const Editorial = lazy(() => import('./pages/admin/Editorial'))
 const PublicInnovations = lazy(() => import('./pages/PublicEditorial').then((m) => ({ default: m.Innovations })))
 const PublicPublications = lazy(() => import('./pages/PublicEditorial').then((m) => ({ default: m.Publications })))
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="connexion" element={<Login />} />
           <Route path="desinscription" element={<Unsubscribe />} />
+          <Route path="assistant" element={<RequireAuth><Assistant /></RequireAuth>} />
           <Route path="espace" element={<RequireAuth><CompanySpace /></RequireAuth>} />
           <Route path="compte" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="admin" element={<RequirePermission permission="admin.access"><AdminLayout /></RequirePermission>}>

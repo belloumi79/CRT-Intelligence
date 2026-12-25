@@ -6,7 +6,7 @@ import { useAuth } from '../auth/AuthProvider'
 import { can, isStaff } from '../lib/roles'
 
 export const PUBLIC_NAV = [
-  ['/', 'home'], ['/crt', 'about'], ['/actualites', 'news'], ['/veille', 'watch'],
+  ['/', 'home'], ['/crt', 'about'], ['/actualites', 'news'], ['/veille', 'watch'], ['/assistant', 'assistant'],
   ['/innovations', 'innovations'], ['/reglementation', 'regulation'], ['/publications', 'publications'],
   ['/prestations', 'services'], ['/entreprises', 'companies'], ['/partenaires', 'partners'], ['/contact', 'contact'],
 ] as const
