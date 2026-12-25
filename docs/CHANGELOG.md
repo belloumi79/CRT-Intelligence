@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0 (en préparation, branche develop)
+- Notifications par e-mail Brevo : préférences par utilisateur avec consentement, alertes immédiates groupées (10 min), résumé quotidien à 7 h (Tunis), désinscription en un clic, journal sans doublon, plafond de 280 e-mails par jour. Migration 0009, fonction `notify`, tests moteur 52, RLS e-mail 17.
+
 ## 0.10.0 — 25/12/2026
 - Migration 0008 : auto-inscription d'une entreprise (`register_my_company`, statut prospect, une entreprise par compte, équipe CRM notifiée), garde-fou sur le statut et l'étiquette démo, notification de l'industriel à chaque changement de statut ou réponse à sa demande.
 - Écrans CRM : pipeline en colonnes (/admin/crm, valeur ouverte, taux de transformation, motif de perte obligatoire), fiche entreprise (/admin/entreprises/:id : informations, historique des échanges, opportunités, demandes, prestations), traitement des demandes (/admin/demandes : responsable, statut, réponse, alerte au-delà de 5 jours).

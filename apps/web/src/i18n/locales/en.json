@@ -525,5 +525,19 @@
     "profile": "Company profile",
     "pendingQualification": "Record being qualified by the CRT.",
     "nav": "Company space"
+  },
+  "notif": {
+    "title": "Email notifications",
+    "consent": "I agree to receive emails from CRT Intelligence at my account address. I can unsubscribe at any time.",
+    "immediate": "Immediate alert for each notification (request, answer, sign-up…)",
+    "digest": "Daily digest at 7 am",
+    "regulatory": "Include regulatory texts validated by an expert",
+    "domains": "Followed watch domains",
+    "domainsHint": "No domain selected: all domains.",
+    "save": "Save my preferences",
+    "saved": "Preferences saved.",
+    "unsubTitle": "Unsubscribe",
+    "unsubDone": "Done: you will no longer receive emails from CRT Intelligence. You can turn them back on in My account.",
+    "unsubInvalid": "This unsubscribe link is not valid."
   }
 }

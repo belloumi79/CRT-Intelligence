@@ -22,6 +22,7 @@ const Deliveries = lazy(() => import('./pages/admin/Deliveries'))
 const Pipeline = lazy(() => import('./pages/admin/Pipeline'))
 const CompanyDetail = lazy(() => import('./pages/admin/CompanyDetail'))
 const Requests = lazy(() => import('./pages/admin/Requests'))
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
 const CompanySpace = lazy(() => import('./pages/CompanySpace'))
 
 const SECTIONS = [
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="prestations" element={<Services />} />
           <Route path="contact" element={<Contact />} />
           <Route path="connexion" element={<Login />} />
+          <Route path="desinscription" element={<Unsubscribe />} />
           <Route path="espace" element={<RequireAuth><CompanySpace /></RequireAuth>} />
           <Route path="compte" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="admin" element={<RequirePermission permission="admin.access"><AdminLayout /></RequirePermission>}>
