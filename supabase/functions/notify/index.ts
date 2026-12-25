@@ -87,7 +87,16 @@ Deno.serve(async (req) => {
   const secret = Deno.env.get('COLLECT_SECRET')
   if (!secret || req.headers.get('x-collect-secret') !== secret) return new Response('unauthorized', { status: 401 })
   if (!BREVO_KEY) return Response.json({ ok: false, reason: 'BREVO_API_KEY manquant : aucun e-mail envoyé' })
-  const mode = new URL(req.url).searchParams.get('mode') === 'digest' ? 'digest' : 'immediate'
+  const m = new URL(req.url).searchParams.get('mode')
+  if (m === 'check') {   // vérification de la clé et de l'expéditeur, sans envoi
+    const h = { 'api-key': BREVO_KEY, Accept: 'application/json' }
+    const acc = await fetch('https://api.brevo.com/v3/account', { headers: h }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => ({})) }))
+    const snd = await fetch('https://api.brevo.com/v3/senders', { headers: h }).then(async (r) => r.json().catch(() => ({})))
+    return Response.json({ ok: acc.status === 200, status: acc.status, error: acc.status === 200 ? undefined : acc.body?.message,
+      plan: (acc.body?.plan ?? []).map((p: any) => ({ type: p.type, credits: p.credits })),
+      sender: SENDER.email, senders: (snd?.senders ?? []).map((x: any) => ({ email: x.email, active: x.active })) })
+  }
+  const mode = m === 'digest' ? 'digest' : 'immediate'
   const budget = DAILY_CAP - (await sentToday())
   if (budget <= 0) return Response.json({ ok: true, mode, reason: 'quota quotidien atteint' })
   const { data, error } = await db.rpc('email_recipients')

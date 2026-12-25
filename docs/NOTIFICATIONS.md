@@ -19,3 +19,7 @@
 - Fonction `supabase/functions/notify/` (`index.ts`, `lib.ts`, tests `lib.test.ts`).
 - Interface : `components/NotificationSettings.tsx` (Mon compte), `pages/Unsubscribe.tsx`.
 - Tests RLS : `tests/rls/test_rls_email.py` (17).
+
+## Dépannage
+- `?mode=check` : vérifie la clé et liste les expéditeurs, sans envoi.
+- Erreur « unrecognised IP address » : Brevo bloque les IP non autorisées. Les fonctions Supabase sortent par des IP variables : désactiver le blocage dans Brevo (Sécurité > IP autorisées) ou y ajouter les plages de sortie.
