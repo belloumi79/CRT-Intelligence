@@ -38,3 +38,6 @@ FTTH, MFCPOLE, APII et Tunisia Textile testés sur les sites réels puis activé
 
 ## 22/12/2026 — v0.9.0 : P4 prestations, heures-homme et statistiques
 Migration 0007 appliquée en production (tests RLS 22/22). Écran /admin/prestations en ligne (4 onglets, FR/EN/AR, exports CSV). Tests web 25/25, typecheck et build OK.
+
+## 25/12/2026 — v0.10.0 : écrans CRM et espace industriel
+Migration 0008 appliquée (tests RLS 13/13). Pipeline CRM, fiche entreprise avec historique, traitement des demandes, espace industriel /espace (inscription, demandes, suivi, notifications). Tests web 31/31, typecheck et build OK, déployé.

@@ -20,7 +20,8 @@
     "account": "My account",
     "admin": "Administration",
     "logout": "Sign out",
-    "menu": "Menu"
+    "menu": "Menu",
+    "space": "Company space"
   },
   "home": {
     "heroTitle": "Technology intelligence for the Tunisian textile industry",
@@ -192,7 +193,9 @@
     "jobs": "Recent collections",
     "jobCounts": "Found / new / duplicates",
     "regwatch": "Regulatory watch",
-    "deliveries": "Services and hours"
+    "deliveries": "Services and hours",
+    "pipeline": "CRM pipeline",
+    "requests": "Requests"
   },
   "tr": {
     "machine": "Machine translation, to be checked",
@@ -425,5 +428,102 @@
     "active": "Active",
     "addStaff": "Add",
     "noAccount": "No account"
+  },
+  "crm": {
+    "pipeline": "CRM pipeline",
+    "pipelineHint": "Opportunities by stage. Advance an opportunity or move it to another stage.",
+    "openValue": "Open pipeline",
+    "winRate": "Win rate",
+    "company": "Company",
+    "choose": "Choose…",
+    "oppTitle": "Opportunity title",
+    "value": "Estimated value (TND)",
+    "expectedClose": "Expected close",
+    "notes": "Notes",
+    "addOpp": "Add",
+    "saved": "Saved.",
+    "noCompanies": "No company recorded yet.",
+    "moveTo": "Move to",
+    "lostReasonPrompt": "Reason for loss (required):",
+    "stage": {
+      "prospect": "Prospect",
+      "contact": "Contact made",
+      "qualification": "Need identified",
+      "besoin": "Need qualified",
+      "offre": "Proposal sent",
+      "negociation": "Negotiation",
+      "gagne": "Collaboration started",
+      "perdu": "Lost"
+    },
+    "cstatus": {
+      "prospect": "Prospect",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "ik": {
+      "appel": "Call",
+      "email": "Email",
+      "reunion": "Meeting",
+      "visite": "Visit",
+      "note": "Note"
+    },
+    "rs": {
+      "nouvelle": "New",
+      "en_cours": "In progress",
+      "repondue": "Answered",
+      "close": "Closed"
+    },
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "taxId": "Tax ID",
+    "exportShare": "Export share (%)",
+    "description": "Activity / description",
+    "badWebsite": "Invalid website address.",
+    "history": "Exchange history",
+    "kind": "Type",
+    "opportunity": "Linked opportunity",
+    "summary": "Summary of the exchange",
+    "nextStep": "Next step",
+    "nextStepOn": "Due date",
+    "addInteraction": "Add exchange",
+    "noInteractions": "No exchange recorded.",
+    "opportunities": "Opportunities",
+    "requests": "Company requests",
+    "requestsHint": "Requests sent from the company space. The company is notified of every status change and of the answer.",
+    "openRequests": "Requests to handle",
+    "allRequests": "All requests",
+    "noRequests": "No request.",
+    "overdue": "Waiting for more than 5 days",
+    "assignee": "Assignee",
+    "response": "Answer",
+    "responsePlaceholder": "Answer to the company (visible to them)",
+    "sendResponse": "Answer",
+    "service": "Service"
+  },
+  "space": {
+    "title": "Company space",
+    "registerHint": "Register your company to send requests to the CRT and follow their progress. The CRM team will then qualify your record.",
+    "companyName": "Company name",
+    "activity": "Main activity, products, needs",
+    "consent": "This business information is only used by CRT-CETTEX to follow up your requests.",
+    "register": "Register my company",
+    "registered": "Company registered. The CRM team has been notified.",
+    "newRequest": "New request",
+    "noCatalogue": "The service catalogue will be published soon: describe your need below.",
+    "subject": "Request subject",
+    "message": "Describe your need (product, test, deadline…)",
+    "send": "Send request",
+    "requestSent": "Request sent. You will be notified when it is handled.",
+    "myRequests": "My requests",
+    "noRequests": "No request sent.",
+    "crtResponse": "CRT answer",
+    "deliveries": "Services delivered by the CRT",
+    "noDeliveries": "No service recorded.",
+    "notifications": "Notifications",
+    "markRead": "Mark all as read",
+    "profile": "Company profile",
+    "pendingQualification": "Record being qualified by the CRT.",
+    "nav": "Company space"
   }
 }

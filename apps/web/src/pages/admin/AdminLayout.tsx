@@ -17,8 +17,10 @@ export default function AdminLayout() {
           {can(roles, 'regwatch.read') && <NavLink to="/admin/reglementaire" className={cls}>{t('adminx.regwatch')}</NavLink>}
           {can(roles, 'documents.review') && <NavLink to="/admin/documents" className={cls}>{t('adminx.documents')}</NavLink>}
           {can(roles, 'sources.manage') && <NavLink to="/admin/sources" className={cls}>{t('adminx.sources')}</NavLink>}
+          {can(roles, 'crm.read') && <NavLink to="/admin/crm" className={cls}>{t('adminx.pipeline')}</NavLink>}
+          {can(roles, 'crm.read') && <NavLink to="/admin/demandes" className={cls}>{t('adminx.requests')}</NavLink>}
           {can(roles, 'deliveries.read') && <NavLink to="/admin/prestations" className={cls}>{t('adminx.deliveries')}</NavLink>}
-          {can(roles, 'companies.manage') && <NavLink to="/admin/entreprises" className={cls}>{t('adminx.companies')}</NavLink>}
+          {can(roles, 'crm.read') && <NavLink to="/admin/entreprises" className={cls}>{t('adminx.companies')}</NavLink>}
           {can(roles, 'categories.manage') && <NavLink to="/admin/taxonomie" className={cls}>{t('admin.categories')}</NavLink>}
           {can(roles, 'users.manage') && <NavLink to="/admin/utilisateurs" className={cls}>{t('admin.users')}</NavLink>}
         </nav>
