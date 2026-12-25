@@ -20,7 +20,7 @@
 3. Activer la 2FA Cloudflare / GitHub / Supabase.
 
 ## Agent
-4. ✅ (v0.10.0) Pipeline CRM, fiche entreprise, demandes, espace industriel. RESTE du lot B : radar technologique public, rédaction et validation des publications, notifications e-mail (Brevo).
+4. ✅ (v0.10.0) Pipeline CRM, fiche entreprise, demandes, espace industriel. ✅ (v0.12.0) radar et publications. PROCHAINE TÂCHE : résumés IA et RAG (modèles gratuits Workers AI, pgvector), puis tableau de bord direction complet.
 4b. Fournir le catalogue réel des prestations du CRT (utilisatrice) — aucune prestation n'est inventée.
 5. Améliorer la file de relecture : sélection multiple, édition du résumé et des domaines, export.
 6. Surveiller les 429 arXiv ; ajuster la fréquence si nécessaire.

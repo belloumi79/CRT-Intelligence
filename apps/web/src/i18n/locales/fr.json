@@ -195,7 +195,8 @@
     "regwatch": "Veille réglementaire",
     "deliveries": "Prestations et heures",
     "pipeline": "Pipeline CRM",
-    "requests": "Demandes"
+    "requests": "Demandes",
+    "editorial": "Radar et publications"
   },
   "tr": {
     "machine": "Traduction automatique, à vérifier",
@@ -539,5 +540,63 @@
     "unsubTitle": "Désinscription",
     "unsubDone": "C'est fait : vous ne recevrez plus d'e-mails de CRT Intelligence. Vous pouvez les réactiver dans Mon compte.",
     "unsubInvalid": "Ce lien de désinscription n'est pas valide."
+  },
+  "edi": {
+    "title": "Radar et publications",
+    "hint": "Rédaction par la veille et les experts. Toute publication passe par la relecture : le radar est publié par un expert, la direction ou un admin ; les publications institutionnelles par la direction ou un admin.",
+    "tabs": {
+      "radar": "Radar technologique",
+      "publications": "Publications"
+    },
+    "st": {
+      "brouillon": "Brouillon",
+      "relecture": "En relecture",
+      "publie": "Publié",
+      "archive": "Archivé"
+    },
+    "rings": {
+      "surveiller": "Émergent",
+      "evaluer": "En développement",
+      "essayer": "En adoption",
+      "adopter": "Mature"
+    },
+    "ringHint": {
+      "surveiller": "Signaux faibles à surveiller",
+      "evaluer": "Pilotes et démonstrateurs",
+      "essayer": "Premières adoptions industrielles",
+      "adopter": "Technologie éprouvée"
+    },
+    "kinds": {
+      "bulletin": "Bulletin de veille",
+      "fiche_technologique": "Fiche technologique",
+      "rapport": "Rapport",
+      "note_reglementaire": "Alerte réglementaire",
+      "etude": "Étude prospective"
+    },
+    "techName": "Technologie",
+    "ring": "Niveau de maturité",
+    "domain": "Domaine",
+    "description": "Description courte",
+    "rationale": "Justification du niveau (sources, indices)",
+    "add": "Ajouter",
+    "update": "Mettre à jour",
+    "saved": "Enregistré.",
+    "needRing": "Choisissez un niveau de maturité avant de publier.",
+    "noTech": "Aucune technologie pour l'instant.",
+    "unclassified": "Non classée",
+    "kind": "Type",
+    "pubTitle": "Titre",
+    "summary": "Résumé",
+    "body": "Texte complet",
+    "publishRule": "Vous pouvez rédiger et soumettre en relecture ; la publication est validée par la direction ou un administrateur.",
+    "noPub": "Aucune publication pour l'instant.",
+    "confirmPublish": "Publier ce contenu sur le portail public ? Il sera visible de tous.",
+    "radarTitle": "Radar des innovations",
+    "radarSubtitle": "Technologies textiles suivies par le CRT, classées par niveau de maturité et validées par ses experts.",
+    "radarEmpty": "Le radar sera alimenté par les experts du CRT.",
+    "pubSubtitle": "Bulletins, fiches et rapports validés par le CRT-CETTEX.",
+    "pubEmpty": "Les premières publications validées apparaîtront ici.",
+    "read": "Lire",
+    "less": "Réduire"
   }
 }

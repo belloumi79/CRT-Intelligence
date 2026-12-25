@@ -19,6 +19,9 @@ const Documents = lazy(() => import('./pages/admin/Documents'))
 const Companies = lazy(() => import('./pages/admin/Companies'))
 const RegWatch = lazy(() => import('./pages/admin/RegWatch'))
 const Deliveries = lazy(() => import('./pages/admin/Deliveries'))
+const Editorial = lazy(() => import('./pages/admin/Editorial'))
+const PublicInnovations = lazy(() => import('./pages/PublicEditorial').then((m) => ({ default: m.Innovations })))
+const PublicPublications = lazy(() => import('./pages/PublicEditorial').then((m) => ({ default: m.Publications })))
 const Pipeline = lazy(() => import('./pages/admin/Pipeline'))
 const CompanyDetail = lazy(() => import('./pages/admin/CompanyDetail'))
 const Requests = lazy(() => import('./pages/admin/Requests'))
@@ -26,8 +29,8 @@ const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
 const CompanySpace = lazy(() => import('./pages/CompanySpace'))
 
 const SECTIONS = [
-  ['actualites', 'news', 'news'], ['innovations', 'innovations', 'innovations'],
-  ['reglementation', 'regulation', 'regulation'], ['publications', 'publications', 'publications'],
+  ['actualites', 'news', 'news'],
+  ['reglementation', 'regulation', 'regulation'],
   ['entreprises', 'companies', 'companies'], ['partenaires', 'partners', 'partners'],
 ] as const
 
@@ -45,6 +48,8 @@ export default function App() {
           <Route path="crt" element={<About />} />
           <Route path="veille" element={<Watch />} />
           {SECTIONS.map(([path, navKey, textKey]) => <Route key={path} path={path} element={<Section navKey={navKey} textKey={textKey} />} />)}
+          <Route path="innovations" element={<PublicInnovations />} />
+          <Route path="publications" element={<PublicPublications />} />
           <Route path="prestations" element={<Services />} />
           <Route path="contact" element={<Contact />} />
           <Route path="connexion" element={<Login />} />
@@ -57,6 +62,7 @@ export default function App() {
             <Route path="reglementaire" element={<RequirePermission permission="regwatch.read"><RegWatch /></RequirePermission>} />
             <Route path="prestations" element={<RequirePermission permission="deliveries.read"><Deliveries /></RequirePermission>} />
             <Route path="sources" element={<RequirePermission permission="sources.manage"><Sources /></RequirePermission>} />
+            <Route path="redaction" element={<RequirePermission permission="editorial.write"><Editorial /></RequirePermission>} />
             <Route path="crm" element={<RequirePermission permission="crm.read"><Pipeline /></RequirePermission>} />
             <Route path="demandes" element={<RequirePermission permission="crm.read"><Requests /></RequirePermission>} />
             <Route path="entreprises/:id" element={<RequirePermission permission="crm.read"><CompanyDetail /></RequirePermission>} />
