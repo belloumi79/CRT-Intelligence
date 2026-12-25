@@ -23,3 +23,6 @@
 ## Dépannage
 - `?mode=check` : vérifie la clé et liste les expéditeurs, sans envoi.
 - Erreur « unrecognised IP address » : Brevo bloque les IP non autorisées. Les fonctions Supabase sortent par des IP variables : désactiver le blocage dans Brevo (Sécurité > IP autorisées) ou y ajouter les plages de sortie.
+- `?mode=test` : e-mail de test envoyé uniquement à l'adresse expéditrice.
+- Blocage d'IP Brevo : désactivé pour les clés API le 25/12/2026 (les IP de sortie Supabase changent à chaque appel) ; laissé désactivé pour les clés SMTP (e-mails Supabase Auth).
+- Premier envoi réel réussi le 25/12/2026 (plan gratuit, expéditeur salsa3abou@gmail.com actif).

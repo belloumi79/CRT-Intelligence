@@ -5,7 +5,7 @@
 2. IORT : rattrapage des éditions manquées via « Recherche journal ».
 3. OCR (Tesseract fra+ara) via GitHub Actions : nécessite un secret ajouté par l'utilisatrice.
 4. ✅ (v0.8.0) Interface « Veille réglementaire et institutionnelle » (tableau de bord, publications, Journal officiel, impacts, administration des sources).
-5. Notifications e-mail Brevo : livrées le 25/12/2026 (docs/NOTIFICATIONS.md), en attente de la clé API Brevo (secret BREVO_API_KEY) pour un premier envoi réel. Puis release v0.11.0 sur main.
+5. Notifications e-mail Brevo : livrées le 25/12/2026 (docs/NOTIFICATIONS.md), opérationnelles (v0.11.0, premier envoi réel OK). Suivre email_outbox au premier résumé de 7 h.
 6. Politique de rétention du stockage : à proposer et faire valider.
 
 ## Intégration ProdTrack (docs/PRODTRACK_INTEGRATION.md)

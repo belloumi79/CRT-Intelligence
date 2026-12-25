@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.11.0 (en préparation, branche develop)
+## 0.11.0 — 25/12/2026
 - Notifications par e-mail Brevo : préférences par utilisateur avec consentement, alertes immédiates groupées (10 min), résumé quotidien à 7 h (Tunis), désinscription en un clic, journal sans doublon, plafond de 280 e-mails par jour. Migration 0009, fonction `notify`, tests moteur 52, RLS e-mail 17.
 
 ## 0.10.0 — 25/12/2026

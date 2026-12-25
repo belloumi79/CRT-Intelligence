@@ -96,6 +96,12 @@ Deno.serve(async (req) => {
       plan: (acc.body?.plan ?? []).map((p: any) => ({ type: p.type, credits: p.credits })),
       sender: SENDER.email, senders: (snd?.senders ?? []).map((x: any) => ({ email: x.email, active: x.active })) })
   }
+  if (m === 'test') {    // e-mail de test, envoyé uniquement à l'adresse expéditrice (administratrice)
+    const me = { email: SENDER.email } as Recipient
+    const t = renderEmail('fr', 'immediate', [{ heading: 'Test', items: [{ title: 'Les notifications e-mail de CRT Intelligence fonctionnent.', link: '/compte' }] }], '00000000-0000-0000-0000-000000000000')
+    try { return Response.json({ ok: true, to: me.email, messageId: await send(me, `[Test] ${t.subject}`, t.html, t.text) }) }
+    catch (e) { return Response.json({ ok: false, error: String(e) }) }
+  }
   const mode = m === 'digest' ? 'digest' : 'immediate'
   const budget = DAILY_CAP - (await sentToday())
   if (budget <= 0) return Response.json({ ok: true, mode, reason: 'quota quotidien atteint' })
