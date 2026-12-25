@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — 25/12/2026
+- Migration 0008 : auto-inscription d'une entreprise (`register_my_company`, statut prospect, une entreprise par compte, équipe CRM notifiée), garde-fou sur le statut et l'étiquette démo, notification de l'industriel à chaque changement de statut ou réponse à sa demande.
+- Écrans CRM : pipeline en colonnes (/admin/crm, valeur ouverte, taux de transformation, motif de perte obligatoire), fiche entreprise (/admin/entreprises/:id : informations, historique des échanges, opportunités, demandes, prestations), traitement des demandes (/admin/demandes : responsable, statut, réponse, alerte au-delà de 5 jours).
+- Espace industriel (/espace, FR/EN/AR) : déclaration de l'entreprise, profil, envoi et suivi des demandes, prestations réalisées, notifications.
+- Tests : web 31, RLS espace entreprise 13.
+
 ## 0.9.0 — 22/12/2026
 - P4 (issu de ProdTrack) : migration 0007 (personnel, prestations réalisées, facturation séparée, heures-homme avec plafond de 24 h par personne et par jour, fonction `company_activity_stats`), RLS et journal d'audit.
 - Écran « Prestations et heures » (/admin/prestations, FR/EN/AR) : Prestations, Heures-homme (total mensuel, export CSV), Statistiques par entreprise (export CSV), Personnel.

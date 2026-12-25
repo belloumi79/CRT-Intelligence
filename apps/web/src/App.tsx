@@ -19,6 +19,10 @@ const Documents = lazy(() => import('./pages/admin/Documents'))
 const Companies = lazy(() => import('./pages/admin/Companies'))
 const RegWatch = lazy(() => import('./pages/admin/RegWatch'))
 const Deliveries = lazy(() => import('./pages/admin/Deliveries'))
+const Pipeline = lazy(() => import('./pages/admin/Pipeline'))
+const CompanyDetail = lazy(() => import('./pages/admin/CompanyDetail'))
+const Requests = lazy(() => import('./pages/admin/Requests'))
+const CompanySpace = lazy(() => import('./pages/CompanySpace'))
 
 const SECTIONS = [
   ['actualites', 'news', 'news'], ['innovations', 'innovations', 'innovations'],
@@ -43,6 +47,7 @@ export default function App() {
           <Route path="prestations" element={<Services />} />
           <Route path="contact" element={<Contact />} />
           <Route path="connexion" element={<Login />} />
+          <Route path="espace" element={<RequireAuth><CompanySpace /></RequireAuth>} />
           <Route path="compte" element={<RequireAuth><Account /></RequireAuth>} />
           <Route path="admin" element={<RequirePermission permission="admin.access"><AdminLayout /></RequirePermission>}>
             <Route index element={<Dashboard />} />
@@ -50,7 +55,10 @@ export default function App() {
             <Route path="reglementaire" element={<RequirePermission permission="regwatch.read"><RegWatch /></RequirePermission>} />
             <Route path="prestations" element={<RequirePermission permission="deliveries.read"><Deliveries /></RequirePermission>} />
             <Route path="sources" element={<RequirePermission permission="sources.manage"><Sources /></RequirePermission>} />
-            <Route path="entreprises" element={<RequirePermission permission="companies.manage"><Companies /></RequirePermission>} />
+            <Route path="crm" element={<RequirePermission permission="crm.read"><Pipeline /></RequirePermission>} />
+            <Route path="demandes" element={<RequirePermission permission="crm.read"><Requests /></RequirePermission>} />
+            <Route path="entreprises/:id" element={<RequirePermission permission="crm.read"><CompanyDetail /></RequirePermission>} />
+            <Route path="entreprises" element={<RequirePermission permission="crm.read"><Companies /></RequirePermission>} />
             <Route path="taxonomie" element={<RequirePermission permission="categories.manage"><Categories /></RequirePermission>} />
             <Route path="utilisateurs" element={<RequirePermission permission="users.manage"><Users /></RequirePermission>} />
           </Route>

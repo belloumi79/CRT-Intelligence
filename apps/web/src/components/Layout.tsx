@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useAuth } from '../auth/AuthProvider'
-import { can } from '../lib/roles'
+import { can, isStaff } from '../lib/roles'
 
 export const PUBLIC_NAV = [
   ['/', 'home'], ['/crt', 'about'], ['/actualites', 'news'], ['/veille', 'watch'],
@@ -41,6 +41,7 @@ export function Layout() {
             {session ? (
               <>
                 {can(roles, 'admin.access') && <NavLink to="/admin" className={linkCls}>{t('nav.admin')}</NavLink>}
+                {!isStaff(roles) && <NavLink to="/espace" className={linkCls}>{t('nav.space')}</NavLink>}
                 <NavLink to="/compte" className={linkCls}>{t('nav.account')}</NavLink>
                 <button type="button" onClick={() => void signOut()} className="text-sm text-white/75 hover:text-white">{t('nav.logout')}</button>
               </>

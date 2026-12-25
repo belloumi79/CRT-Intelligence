@@ -20,7 +20,8 @@
     "account": "Mon compte",
     "admin": "Administration",
     "logout": "Déconnexion",
-    "menu": "Menu"
+    "menu": "Menu",
+    "space": "Espace industriel"
   },
   "home": {
     "heroTitle": "La veille technologique au service de l'industrie textile tunisienne",
@@ -192,7 +193,9 @@
     "jobs": "Dernières collectes",
     "jobCounts": "Trouvés / nouveaux / doublons",
     "regwatch": "Veille réglementaire",
-    "deliveries": "Prestations et heures"
+    "deliveries": "Prestations et heures",
+    "pipeline": "Pipeline CRM",
+    "requests": "Demandes"
   },
   "tr": {
     "machine": "Traduction automatique, à vérifier",
@@ -425,5 +428,102 @@
     "active": "Actif",
     "addStaff": "Ajouter",
     "noAccount": "Sans compte"
+  },
+  "crm": {
+    "pipeline": "Pipeline CRM",
+    "pipelineHint": "Opportunités par étape. Faites avancer une opportunité ou déplacez-la vers une autre étape.",
+    "openValue": "Pipeline ouvert",
+    "winRate": "Taux de transformation",
+    "company": "Entreprise",
+    "choose": "Choisir…",
+    "oppTitle": "Intitulé de l'opportunité",
+    "value": "Valeur estimée (TND)",
+    "expectedClose": "Clôture prévue",
+    "notes": "Notes",
+    "addOpp": "Ajouter",
+    "saved": "Enregistré.",
+    "noCompanies": "Aucune entreprise enregistrée pour l'instant.",
+    "moveTo": "Déplacer vers",
+    "lostReasonPrompt": "Motif de la perte (obligatoire) :",
+    "stage": {
+      "prospect": "Prospect",
+      "contact": "Contact établi",
+      "qualification": "Besoin identifié",
+      "besoin": "Besoin qualifié",
+      "offre": "Proposition transmise",
+      "negociation": "Négociation",
+      "gagne": "Collaboration engagée",
+      "perdu": "Perdue"
+    },
+    "cstatus": {
+      "prospect": "Prospect",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "ik": {
+      "appel": "Appel",
+      "email": "E-mail",
+      "reunion": "Réunion",
+      "visite": "Visite",
+      "note": "Note"
+    },
+    "rs": {
+      "nouvelle": "Nouvelle",
+      "en_cours": "En cours",
+      "repondue": "Répondue",
+      "close": "Clôturée"
+    },
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "taxId": "Matricule fiscal",
+    "exportShare": "Part export (%)",
+    "description": "Activité / description",
+    "badWebsite": "Adresse du site invalide.",
+    "history": "Historique des échanges",
+    "kind": "Type",
+    "opportunity": "Opportunité liée",
+    "summary": "Résumé de l'échange",
+    "nextStep": "Prochaine étape",
+    "nextStepOn": "Échéance",
+    "addInteraction": "Ajouter l'échange",
+    "noInteractions": "Aucun échange enregistré.",
+    "opportunities": "Opportunités",
+    "requests": "Demandes des industriels",
+    "requestsHint": "Demandes envoyées depuis l'espace industriel. L'industriel est notifié de chaque changement de statut et de la réponse.",
+    "openRequests": "Demandes à traiter",
+    "allRequests": "Toutes les demandes",
+    "noRequests": "Aucune demande.",
+    "overdue": "En attente depuis plus de 5 jours",
+    "assignee": "Responsable",
+    "response": "Réponse",
+    "responsePlaceholder": "Réponse à l'industriel (visible par lui)",
+    "sendResponse": "Répondre",
+    "service": "Prestation"
+  },
+  "space": {
+    "title": "Espace industriel",
+    "registerHint": "Déclarez votre entreprise pour envoyer des demandes au CRT et suivre leur traitement. L'équipe CRM qualifiera ensuite votre fiche.",
+    "companyName": "Raison sociale",
+    "activity": "Activité principale, produits, besoins",
+    "consent": "Ces informations professionnelles servent uniquement au suivi de vos demandes par le CRT-CETTEX.",
+    "register": "Déclarer mon entreprise",
+    "registered": "Entreprise enregistrée. L'équipe CRM a été prévenue.",
+    "newRequest": "Nouvelle demande",
+    "noCatalogue": "Le catalogue des prestations sera bientôt publié : décrivez votre besoin ci-dessous.",
+    "subject": "Objet de la demande",
+    "message": "Décrivez votre besoin (produit, essai, délai…)",
+    "send": "Envoyer la demande",
+    "requestSent": "Demande envoyée. Vous serez notifié de sa prise en charge.",
+    "myRequests": "Mes demandes",
+    "noRequests": "Aucune demande envoyée.",
+    "crtResponse": "Réponse du CRT",
+    "deliveries": "Prestations réalisées par le CRT",
+    "noDeliveries": "Aucune prestation enregistrée.",
+    "notifications": "Notifications",
+    "markRead": "Tout marquer comme lu",
+    "profile": "Profil de l'entreprise",
+    "pendingQualification": "Fiche en cours de qualification par le CRT.",
+    "nav": "Espace industriel"
   }
 }
