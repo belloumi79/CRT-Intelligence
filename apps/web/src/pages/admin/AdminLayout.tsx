@@ -17,6 +17,7 @@ export default function AdminLayout() {
           {can(roles, 'regwatch.read') && <NavLink to="/admin/reglementaire" className={cls}>{t('adminx.regwatch')}</NavLink>}
           {can(roles, 'documents.review') && <NavLink to="/admin/documents" className={cls}>{t('adminx.documents')}</NavLink>}
           {can(roles, 'sources.manage') && <NavLink to="/admin/sources" className={cls}>{t('adminx.sources')}</NavLink>}
+          {can(roles, 'editorial.write') && <NavLink to="/admin/redaction" className={cls}>{t('adminx.editorial')}</NavLink>}
           {can(roles, 'crm.read') && <NavLink to="/admin/crm" className={cls}>{t('adminx.pipeline')}</NavLink>}
           {can(roles, 'crm.read') && <NavLink to="/admin/demandes" className={cls}>{t('adminx.requests')}</NavLink>}
           {can(roles, 'deliveries.read') && <NavLink to="/admin/prestations" className={cls}>{t('adminx.deliveries')}</NavLink>}

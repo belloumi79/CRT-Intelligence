@@ -41,3 +41,6 @@ Migration 0007 appliquée en production (tests RLS 22/22). Écran /admin/prestat
 
 ## 25/12/2026 — v0.10.0 : écrans CRM et espace industriel
 Migration 0008 appliquée (tests RLS 13/13). Pipeline CRM, fiche entreprise avec historique, traitement des demandes, espace industriel /espace (inscription, demandes, suivi, notifications). Tests web 31/31, typecheck et build OK, déployé.
+
+## 25/12/2026 — v0.11.0 et v0.12.0
+Notifications e-mail Brevo opérationnelles (test réel OK). Radar technologique et publications : rédaction, validation, pages publiques.

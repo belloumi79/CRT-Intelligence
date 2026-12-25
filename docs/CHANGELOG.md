@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 — 25/12/2026
+- Rédaction (/admin/redaction) : radar technologique (4 niveaux de maturité : émergent, en développement, en adoption, mature ; TRL, domaine, justification) et publications (bulletin, fiche technologique, rapport, alerte réglementaire, étude prospective), circuit brouillon → relecture → publié → archivé, publication réservée aux rôles habilités (garde-fous serveur existants).
+- Pages publiques Innovations (radar) et Publications alimentées par les contenus validés uniquement. FR/EN/AR.
+- Tests web 33.
+
 ## 0.11.0 — 25/12/2026
 - Notifications par e-mail Brevo : préférences par utilisateur avec consentement, alertes immédiates groupées (10 min), résumé quotidien à 7 h (Tunis), désinscription en un clic, journal sans doublon, plafond de 280 e-mails par jour. Migration 0009, fonction `notify`, tests moteur 52, RLS e-mail 17.
 

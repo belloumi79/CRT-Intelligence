@@ -195,7 +195,8 @@
     "regwatch": "Regulatory watch",
     "deliveries": "Services and hours",
     "pipeline": "CRM pipeline",
-    "requests": "Requests"
+    "requests": "Requests",
+    "editorial": "Radar and publications"
   },
   "tr": {
     "machine": "Machine translation, to be checked",
@@ -539,5 +540,63 @@
     "unsubTitle": "Unsubscribe",
     "unsubDone": "Done: you will no longer receive emails from CRT Intelligence. You can turn them back on in My account.",
     "unsubInvalid": "This unsubscribe link is not valid."
+  },
+  "edi": {
+    "title": "Radar and publications",
+    "hint": "Written by watch officers and experts. Everything goes through review: the radar is published by an expert, management or an admin; institutional publications by management or an admin.",
+    "tabs": {
+      "radar": "Technology radar",
+      "publications": "Publications"
+    },
+    "st": {
+      "brouillon": "Draft",
+      "relecture": "In review",
+      "publie": "Published",
+      "archive": "Archived"
+    },
+    "rings": {
+      "surveiller": "Emerging",
+      "evaluer": "In development",
+      "essayer": "In adoption",
+      "adopter": "Mature"
+    },
+    "ringHint": {
+      "surveiller": "Weak signals to watch",
+      "evaluer": "Pilots and demonstrators",
+      "essayer": "First industrial adoptions",
+      "adopter": "Proven technology"
+    },
+    "kinds": {
+      "bulletin": "Watch bulletin",
+      "fiche_technologique": "Technology sheet",
+      "rapport": "Report",
+      "note_reglementaire": "Regulatory alert",
+      "etude": "Foresight study"
+    },
+    "techName": "Technology",
+    "ring": "Maturity level",
+    "domain": "Domain",
+    "description": "Short description",
+    "rationale": "Reason for the level (sources, evidence)",
+    "add": "Add",
+    "update": "Update",
+    "saved": "Saved.",
+    "needRing": "Choose a maturity level before publishing.",
+    "noTech": "No technology yet.",
+    "unclassified": "Unclassified",
+    "kind": "Type",
+    "pubTitle": "Title",
+    "summary": "Summary",
+    "body": "Full text",
+    "publishRule": "You can write and submit for review; publication is approved by management or an administrator.",
+    "noPub": "No publication yet.",
+    "confirmPublish": "Publish this content on the public portal? Everyone will see it.",
+    "radarTitle": "Innovation radar",
+    "radarSubtitle": "Textile technologies tracked by the CRT, ranked by maturity and validated by its experts.",
+    "radarEmpty": "The radar will be filled by CRT experts.",
+    "pubSubtitle": "Bulletins, sheets and reports validated by CRT-CETTEX.",
+    "pubEmpty": "The first validated publications will appear here.",
+    "read": "Read",
+    "less": "Collapse"
   }
 }
