@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthProvider'
 import { PageHeader } from '../components/EmptyState'
 import { LANGUAGES } from '../i18n'
+import { NotificationSettings } from '../components/NotificationSettings'
 
 interface Profile { full_name: string | null; organization: string | null; job_title: string | null; preferred_language: string }
 
@@ -48,6 +49,7 @@ export default function Account() {
             <button className="btn-primary" type="submit">{t('account.save')}</button>
           </form>
         )}
+        {session && <NotificationSettings userId={session.user.id} />}
       </div>
     </>
   )

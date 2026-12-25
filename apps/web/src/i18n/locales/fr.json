@@ -525,5 +525,19 @@
     "profile": "Profil de l'entreprise",
     "pendingQualification": "Fiche en cours de qualification par le CRT.",
     "nav": "Espace industriel"
+  },
+  "notif": {
+    "title": "Notifications par e-mail",
+    "consent": "J'accepte de recevoir des e-mails de CRT Intelligence à l'adresse de mon compte. Je peux me désinscrire à tout moment.",
+    "immediate": "Alerte immédiate à chaque notification (demande, réponse, inscription…)",
+    "digest": "Résumé quotidien à 7 h",
+    "regulatory": "Inclure les textes réglementaires validés par un expert",
+    "domains": "Domaines de veille suivis",
+    "domainsHint": "Aucun domaine sélectionné : tous les domaines.",
+    "save": "Enregistrer mes préférences",
+    "saved": "Préférences enregistrées.",
+    "unsubTitle": "Désinscription",
+    "unsubDone": "C'est fait : vous ne recevrez plus d'e-mails de CRT Intelligence. Vous pouvez les réactiver dans Mon compte.",
+    "unsubInvalid": "Ce lien de désinscription n'est pas valide."
   }
 }
