@@ -21,7 +21,8 @@
     "admin": "Administration",
     "logout": "Déconnexion",
     "menu": "Menu",
-    "space": "Espace industriel"
+    "space": "Espace industriel",
+    "assistant": "Assistant"
   },
   "home": {
     "heroTitle": "La veille technologique au service de l'industrie textile tunisienne",
@@ -598,5 +599,20 @@
     "pubEmpty": "Les premières publications validées apparaîtront ici.",
     "read": "Lire",
     "less": "Réduire"
+  },
+  "ask": {
+    "title": "Assistant documentaire",
+    "subtitle": "Posez une question : la réponse est rédigée uniquement à partir des documents de la veille, avec leurs références.",
+    "placeholder": "Ex. : quelles méthodes pour recycler le polyester textile ?",
+    "ask": "Demander",
+    "searching": "Recherche…",
+    "answer": "Réponse",
+    "disclaimer": "Réponse générée automatiquement à partir des sources numérotées ci-dessous. Vérifiez toujours dans le document original.",
+    "noAnswer": "Pas de réponse rédigée : consultez directement les documents pertinents ci-dessous.",
+    "noSources": "Aucun document suffisamment proche de votre question dans la base.",
+    "sources": "Sources",
+    "relevance": "Proximité",
+    "cited": "citée",
+    "nav": "Assistant"
   }
 }

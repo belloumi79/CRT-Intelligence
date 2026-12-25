@@ -44,3 +44,6 @@ Migration 0008 appliquée (tests RLS 13/13). Pipeline CRM, fiche entreprise avec
 
 ## 25/12/2026 — v0.11.0 et v0.12.0
 Notifications e-mail Brevo opérationnelles (test réel OK). Radar technologique et publications : rédaction, validation, pages publiques.
+
+## 25/12/2026 — v0.13.0 : assistant documentaire RAG
+Embeddings bge-m3 (478 documents), recherche soumise à la RLS, réponses sourcées et contrôlées, /assistant.

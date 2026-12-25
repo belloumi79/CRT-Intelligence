@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 — 25/12/2026
+- Assistant documentaire RAG (/assistant) : indexation sémantique bge-m3 (fonction `embed`, cron 15 min, 478 documents), recherche `match_documents` soumise à la RLS, réponse sourcée par Gemma 4 (fonction `ask`), citations contrôlées, mode dégradé sans IA, limite de 30 questions par jour. Migration 0010. Tests moteur 56.
+
 ## 0.12.0 — 25/12/2026
 - Rédaction (/admin/redaction) : radar technologique (4 niveaux de maturité : émergent, en développement, en adoption, mature ; TRL, domaine, justification) et publications (bulletin, fiche technologique, rapport, alerte réglementaire, étude prospective), circuit brouillon → relecture → publié → archivé, publication réservée aux rôles habilités (garde-fous serveur existants).
 - Pages publiques Innovations (radar) et Publications alimentées par les contenus validés uniquement. FR/EN/AR.

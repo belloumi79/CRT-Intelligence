@@ -21,7 +21,8 @@
     "admin": "Administration",
     "logout": "Sign out",
     "menu": "Menu",
-    "space": "Company space"
+    "space": "Company space",
+    "assistant": "Assistant"
   },
   "home": {
     "heroTitle": "Technology intelligence for the Tunisian textile industry",
@@ -598,5 +599,20 @@
     "pubEmpty": "The first validated publications will appear here.",
     "read": "Read",
     "less": "Collapse"
+  },
+  "ask": {
+    "title": "Document assistant",
+    "subtitle": "Ask a question: the answer is written only from the watch documents, with their references.",
+    "placeholder": "E.g. what methods exist to recycle textile polyester?",
+    "ask": "Ask",
+    "searching": "Searching…",
+    "answer": "Answer",
+    "disclaimer": "Answer generated automatically from the numbered sources below. Always check the original document.",
+    "noAnswer": "No written answer: see the relevant documents below.",
+    "noSources": "No document close enough to your question in the database.",
+    "sources": "Sources",
+    "relevance": "Closeness",
+    "cited": "cited",
+    "nav": "Assistant"
   }
 }
